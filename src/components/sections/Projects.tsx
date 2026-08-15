@@ -207,9 +207,9 @@ export default function Projects() {
             <p className="font-sans text-xs text-text-muted flex justify-between"><span className="uppercase tracking-widest">Prototypes</span> <span className="text-text-primary font-display">{String(prototypeCount).padStart(2, '0')}</span></p>
           </div>
           
-          <Link href="/#contact" className="inline-flex items-center gap-2 px-6 py-4 border border-line hover:border-accent text-text-primary hover:text-accent uppercase font-display font-semibold tracking-widest text-xs transition-colors group w-full justify-between">
+          <a href="https://wa.me/919022536817" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-4 border border-line hover:border-accent text-text-primary hover:text-accent uppercase font-display font-semibold tracking-widest text-xs transition-colors group w-full justify-between">
             LET'S TALK <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
+          </a>
         </div>
       </aside>
 
@@ -407,12 +407,12 @@ export default function Projects() {
               </p>
             </div>
             
-            <Link href="/#contact" className="group relative overflow-hidden px-8 py-4 border border-line bg-bg-secondary hover:border-accent transition-colors duration-300 flex items-center gap-4">
+            <a href="https://wa.me/919022536817" target="_blank" rel="noopener noreferrer" className="group relative overflow-hidden px-8 py-4 border border-line bg-bg-secondary hover:border-accent transition-colors duration-300 flex items-center gap-4">
               <span className="font-display uppercase tracking-widest text-sm text-text-primary group-hover:text-accent transition-colors duration-300 relative z-10">
                 START A PROJECT
               </span>
               <ArrowRight size={16} className="text-text-muted group-hover:text-accent group-hover:translate-x-1 transition-all duration-300 relative z-10" />
-            </Link>
+            </a>
           </div>
 
         </div>
