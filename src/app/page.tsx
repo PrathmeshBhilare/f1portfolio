@@ -4,7 +4,7 @@ import { useState } from 'react';
 import GridStart from '@/components/sections/GridStart';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
-import Projects from '@/components/sections/Projects';
+import PortfolioCTA from '@/components/sections/PortfolioCTA';
 import PitWall from '@/components/sections/PitWall';
 import Contact from '@/components/sections/Contact';
 import SessionComplete from '@/components/sections/SessionComplete';
@@ -22,7 +22,7 @@ export default function Home() {
       
       <div className={entryComplete ? 'block' : 'hidden'}>
         <About />
-        <Projects />
+        <PortfolioCTA />
         <PitWall />
         <Contact />
         <SessionComplete />

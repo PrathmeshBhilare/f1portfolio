@@ -1,39 +1,21 @@
 'use client';
 
-import React, { useRef, useEffect, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, ChevronDown, FileText, Layers, Target, Activity } from 'lucide-react';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-const GithubIcon = ({ className, size }: { className?: string, size?: number }) => (
-  <svg width={size || 24} height={size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
+import { ExternalLink, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 const allProjects = [
   {
     id: 1,
-    name: 'Premium Hair Salon PWA',
+    name: 'Jagdamb Global Logistics',
     status: 'LIVE',
-    mission: 'A visually striking Progressive Web App designed for high-end salons.',
-    role: 'Lead Developer',
-    outcome: 'More Bookings & Premium Branding',
-    techStack: ['Next.js', 'TailwindCSS', 'Framer Motion', 'PWA'],
-    features: [
-      'A flawless, high-end visual identity that matches their in-store experience.',
-      'A streamlined booking flow that turns casual browsers into confirmed appointments.',
-      'Optimized for local search so they appear when people look for salons nearby.'
-    ],
-    challenges: 'The salon had an outdated digital presence that didn\'t reflect their high-end services, actively losing them premium clients.',
-    process: 'Built a visually striking, incredibly fast Progressive Web App (PWA) that immediately communicates luxury and makes booking frictionless.',
-    links: { demo: 'https://salon-app-nu-six.vercel.app', github: '#', caseStudy: '#' }
+    mission: 'Premium export business website designed to showcase products, global capabilities, certifications, and international trade services.',
+    role: 'Full Stack Developer',
+    category: 'EXPORT BUSINESS WEBSITE',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    links: { demo: 'https://jagdambgloballogistics.vercel.app/', github: '#', caseStudy: '#' },
+    image: '/projects/Jagdamb Global Logistics.png'
   },
   {
     id: 2,
@@ -41,109 +23,65 @@ const allProjects = [
     status: 'LIVE',
     mission: 'Premium trading education platform inspired by institutional finance and modern digital experiences.',
     role: 'Full Stack Developer',
-    outcome: 'Designed and developed a premium multi-page platform focused on performance, immersive interactions, and scalable content.',
+    category: 'TRADING EDUCATION PLATFORM',
     techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'GSAP', 'Lenis', 'Supabase'],
-    features: [
-      'Interactive animations',
-      'Dynamic articles & course pages',
-      'Premium UI & responsive layouts',
-      'Community integration'
-    ],
-    challenges: 'Built a highly animated experience while keeping performance smooth across desktop and mobile devices.',
-    process: 'Developed reusable components, optimized animations, and prepared the platform for future CMS-powered content management. Inspired by modern fintech platforms, this project blends premium design with scalable architecture.',
-    links: { demo: 'https://fx-legacyy.vercel.app/', github: '#', caseStudy: '#' }
+    links: { demo: 'https://fx-legacyy.vercel.app/', github: '#', caseStudy: '#' },
+    image: '/projects/FX Legacy Trading Platform.png'
   },
   {
     id: 3,
-    name: 'Jagdamb Global Logistics',
-    status: 'LIVE',
-    mission: 'Premium export business website designed to showcase products, global capabilities, certifications, and international trade services.',
-    role: 'Full Stack Developer',
-    outcome: 'Built a responsive corporate website that strengthens brand credibility and presents export products for global buyers.',
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    features: [
-      'Product Catalog',
-      'Global Export Focus',
-      'Company Profile',
-      'Responsive Design',
-      'Contact System',
-      'SEO Ready'
-    ],
-    challenges: 'Designed a professional B2B experience that balances premium visuals with clear product presentation for international buyers.',
-    process: 'Developed reusable components, optimized performance, and structured content for scalability and future expansion.',
-    links: { demo: 'https://jagdambgloballogistics.vercel.app/', github: '#', caseStudy: '#' }
-  },
-  {
-    id: 4,
-    name: 'Lumière Hair Studio Prototype',
+    name: 'Lumière Hair Studio',
     status: 'PROTOTYPE',
     mission: 'An intuitive, high-conversion booking interface tailored exclusively for premium hair studios.',
     role: 'UI/UX Designer & Developer',
-    outcome: 'A highly interactive, ready-to-deploy digital storefront and booking system.',
+    category: 'SALON BOOKING PWA & WEB APP',
     techStack: ['React', 'Tailwind CSS', 'Framer Motion', 'Next.js'],
-    features: [
-      'Multi-step booking flow',
-      'Stylist portfolio integration',
-      'Real-time availability calendar',
-      'Mobile-first responsive design'
-    ],
-    challenges: 'Designing a frictionless multi-step booking experience that feels premium while remaining incredibly simple to navigate on mobile devices.',
-    process: 'Mapped out the user journey from discovery to appointment confirmation, focusing on reducing friction and elevating the luxury brand feel.',
-    links: { demo: 'https://salon-nexus-prototype.prathmeshbhilare52.workers.dev/', github: '#', caseStudy: '#' }
+    links: { demo: 'https://salon-nexus-prototype.prathmeshbhilare52.workers.dev/', github: '#', caseStudy: '#' },
+    image: '/projects/Lumière Hair Studio Prototype.png'
   },
   {
-    id: 5,
-    name: 'BeautyBook Prototype',
-    status: 'PROTOTYPE',
-    mission: 'A premium, all-in-one digital booking experience designed specifically for high-end beauty parlours and spas.',
-    role: 'Frontend Developer & UI Designer',
-    outcome: 'Delivered a sophisticated, ready-to-scale template tailored for wellness and beauty brands.',
-    techStack: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion'],
-    features: [
-      'Elegant service catalog',
-      'Integrated booking system',
-      'Visual portfolio gallery',
-      'Seamless mobile navigation'
-    ],
-    challenges: 'Balancing a highly visual, image-rich design with extremely fast loading times and a frictionless user journey.',
-    process: 'Employed advanced image optimization and carefully choreographed Framer Motion transitions to create a luxurious feel.',
-    links: { demo: 'https://beautybook.prathmeshbhilareml.workers.dev/', github: '#', caseStudy: '#' }
-  },
-  {
-    id: 6,
-    name: "Panu's Momos Prototype",
+    id: 4,
+    name: "Panu's Momos",
     status: 'PROTOTYPE',
     mission: 'A vibrant, custom digital storefront tailored for a beloved local Momo shop in Pune.',
     role: 'Web Designer & Developer',
-    outcome: 'A mouth-watering, mobile-first web experience driving local discovery.',
+    category: 'FOOD STORE DIGITAL EXPERIENCE',
     techStack: ['React', 'Tailwind CSS', 'Framer Motion'],
-    features: [
-      'Appetizing digital menu',
-      'Vibrant brand storytelling',
-      'Seamless mobile experience',
-      'Local SEO optimization'
-    ],
-    challenges: 'Translating the authentic street-food energy into a modern, premium digital experience without losing its local charm.',
-    process: 'Prioritized high-quality imagery, warm color palettes, and straightforward navigation to drive foot traffic and online orders.',
-    links: { demo: 'https://momo-web.prathmeshbhilare52.workers.dev/', github: '#', caseStudy: '#' }
+    links: { demo: 'https://momo-web.prathmeshbhilare52.workers.dev/', github: '#', caseStudy: '#' },
+    image: "/projects/Panu's Momos Prototype.png"
   },
   {
-    id: 7,
-    name: 'Chaturthi Pure Veg Prototype',
+    id: 5,
+    name: 'BeautyBook',
+    status: 'PROTOTYPE',
+    mission: 'A premium, all-in-one digital booking experience designed specifically for high-end beauty parlours and spas.',
+    role: 'Frontend Developer & UI Designer',
+    category: 'BEAUTY BOOKING PLATFORM',
+    techStack: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion'],
+    links: { demo: 'https://beautybook.prathmeshbhilareml.workers.dev/', github: '#', caseStudy: '#' },
+    image: '/projects/BeautyBook Prototype.png'
+  },
+  {
+    id: 6,
+    name: 'Chaturthi Pure Veg',
     status: 'PROTOTYPE',
     mission: 'A custom-designed digital storefront for an authentic, premium pure veg restaurant in Koregaon.',
     role: 'Frontend Developer & UI Designer',
-    outcome: 'A delightful digital menu and brand experience highlighting culinary authenticity.',
+    category: 'RESTAURANT WEBSITE EXPERIENCE',
     techStack: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion'],
-    features: [
-      'Interactive digital menu',
-      'Elegant brand presentation',
-      'Seamless mobile responsiveness',
-      'Local discovery optimization'
-    ],
-    challenges: 'Capturing the essence of a traditional pure veg dining experience in a modern, highly interactive web interface.',
-    process: 'Developed a rich visual language with appetizing layouts and smooth scroll animations to engage local food enthusiasts.',
-    links: { demo: 'https://chaturthi-web.prathmeshbhilare52.workers.dev/', github: '#', caseStudy: '#' }
+    links: { demo: 'https://chaturthi-web.prathmeshbhilare52.workers.dev/', github: '#', caseStudy: '#' },
+    image: '/projects/Chaturthi Pure Veg Prototype.png'
+  },
+  {
+    id: 7,
+    name: 'Premium Hair Salon PWA',
+    status: 'LIVE',
+    mission: 'A visually striking Progressive Web App designed for high-end salons.',
+    role: 'Lead Developer',
+    category: 'SALON BOOKING PWA & WEB APP',
+    techStack: ['Next.js', 'TailwindCSS', 'Framer Motion', 'PWA'],
+    links: { demo: 'https://salon-app-nu-six.vercel.app', github: '#', caseStudy: '#' },
+    image: '/projects/Premium Hair Salon PWA.png'
   }
 ];
 
@@ -151,212 +89,334 @@ type FilterType = 'ALL' | 'LIVE' | 'PROTOTYPE';
 const filters: FilterType[] = ['ALL', 'LIVE', 'PROTOTYPE'];
 
 export default function Projects() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  
   const [activeFilter, setActiveFilter] = useState<FilterType>('ALL');
-  const [expandedId, setExpandedId] = useState<number | null>(null);
-  const [visibleProjects, setVisibleProjects] = useState(allProjects);
+  const [activeProjectId, setActiveProjectId] = useState<number>(1);
+  const [isClient, setIsClient] = useState(false);
 
-  // Initial scroll reveal for cards
   useEffect(() => {
-    cardsRef.current.forEach((card) => {
-      if (!card) return;
-      gsap.fromTo(card,
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-            toggleActions: 'play none none none'
-          }
-        }
-      );
-    });
+    setIsClient(true);
   }, []);
 
-  const handleFilter = (newFilter: FilterType) => {
-    if (newFilter === activeFilter) return;
-    
-    if (gridRef.current) {
-      gsap.to(gridRef.current, {
-        opacity: 0,
-        y: 10,
-        duration: 0.2,
-        ease: 'power2.in',
-        onComplete: () => {
-          setActiveFilter(newFilter);
-          setVisibleProjects(allProjects.filter(p => newFilter === 'ALL' || p.status === newFilter));
-          setExpandedId(null);
-          
-          gsap.to(gridRef.current, {
-            opacity: 1,
-            y: 0,
-            duration: 0.3,
-            ease: 'power2.out',
-            clearProps: 'y'
-          });
+  useEffect(() => {
+    const handleScroll = () => {
+      let currentActiveId = activeProjectId;
+      
+      allProjects.forEach((project) => {
+        const element = document.getElementById(`project-${project.id}`);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          // Adjust threshold so that when the element is somewhat centered or slightly above center, it becomes active.
+          if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 3) {
+            currentActiveId = project.id;
+          }
         }
       });
+      
+      if (currentActiveId !== activeProjectId) {
+        setActiveProjectId(currentActiveId);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    // Trigger once on mount
+    handleScroll();
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [activeProjectId, activeFilter]);
+  
+  const filteredProjects = allProjects.filter(p => activeFilter === 'ALL' || p.status === activeFilter);
+  const featuredProject = filteredProjects.length > 0 ? filteredProjects[0] : null;
+  const listProjects = filteredProjects.length > 1 ? filteredProjects.slice(1) : [];
+
+  const liveCount = allProjects.filter(p => p.status === 'LIVE').length;
+  const prototypeCount = allProjects.filter(p => p.status === 'PROTOTYPE').length;
+
+  const handleScrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
   return (
-    <section id="projects" ref={sectionRef} className="py-24 md:py-32 bg-bg-primary text-text-primary px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-12 border-b border-line pb-4 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <h2 className="font-display text-2xl md:text-3xl text-accent uppercase tracking-widest font-semibold">
-            03 / The Garage
-          </h2>
-          
-          {/* Filters */}
-          <div className="relative flex gap-6">
-            {filters.map((filter) => (
-              <button
-                key={filter}
-                onClick={() => handleFilter(filter)}
-                className={`pb-2 font-display uppercase tracking-widest text-xs md:text-sm transition-all duration-300 relative active:scale-95 ${activeFilter === filter ? 'text-text-primary' : 'text-text-muted hover:text-text-primary/80'}`}
-              >
-                {filter}
-                {activeFilter === filter && (
-                  <motion.div layoutId="activeFilter" className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent" />
-                )}
-              </button>
-            ))}
+    <div className="min-h-screen bg-bg-primary text-text-primary relative flex flex-col xl:flex-row overflow-hidden">
+      {/* Subtle background technical grid/gradients */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center">
+        <div className="absolute top-[-20%] right-[-10%] w-[50%] h-[50%] bg-accent/5 blur-[120px] rounded-full mix-blend-screen" />
+        <div className="absolute bottom-[-20%] left-[-10%] w-[40%] h-[40%] bg-accent-secondary/5 blur-[100px] rounded-full mix-blend-screen" />
+        <div className="absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px)', backgroundSize: '40px 40px', backgroundPosition: 'center center' }} />
+      </div>
+
+      {/* Sidebar (Pit Wall) - Desktop only */}
+      <aside className="w-full xl:w-[320px] xl:h-screen xl:sticky xl:top-0 border-b xl:border-b-0 xl:border-r border-line bg-bg-primary/90 backdrop-blur-md z-40 flex flex-col p-6 md:p-10 xl:p-12 shrink-0">
+        <div className="flex items-center gap-3 mb-10 xl:mb-20">
+          <div className="w-8 h-8 rounded-full border border-line flex items-center justify-center relative">
+            <div className="w-2 h-2 bg-accent rounded-full animate-pulse" />
+            <span className="absolute -right-2 -top-2 text-[8px] text-text-muted">N</span>
           </div>
+          <span className="font-display text-xs tracking-[0.2em] text-text-muted uppercase">Pit Wall</span>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[400px]">
-          {visibleProjects.map((project, idx) => {
-            const isExpanded = expandedId === project.id;
-            return (
-              <motion.div
-                key={project.id}
-                ref={(el) => { cardsRef.current[idx] = el; }}
-                layout
-                className={`group/card relative bg-bg-secondary border border-line flex flex-col transform-gpu overflow-hidden transition-all duration-500 cursor-pointer active:scale-[0.98] ${isExpanded ? 'border-accent shadow-[0_0_30px_rgba(255,78,0,0.1)] lg:col-span-2' : 'hover:border-accent/50'}`}
-                whileHover={!isExpanded ? { y: -4, boxShadow: '0 10px 30px -10px rgba(255, 78, 0, 0.1)' } : {}}
-                transition={{ duration: 0.3 }}
-                onClick={() => setExpandedId(isExpanded ? null : project.id)}
-              >
-                {/* Background moving grid effect on hover */}
-                <div className="absolute inset-0 z-0 opacity-0 group-hover/card:opacity-10 transition-opacity duration-700 pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255, 78, 0, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 78, 0, 0.5) 1px, transparent 1px)', backgroundSize: '20px 20px', backgroundPosition: 'center center' }} />
-                
-                {/* Tiny orange accent bar */}
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-transparent transform -translate-x-full group-hover/card:translate-x-0 transition-transform duration-700 ease-out" />
-
-                <div className="p-6 md:p-8 relative z-10 flex flex-col h-full justify-between">
-                  <div>
-                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6">
-                      <div className="flex flex-col items-start gap-3">
-                        <div className={`px-2 py-0.5 border text-[10px] font-mono tracking-widest uppercase rounded-sm ${project.status === 'LIVE' ? 'border-accent text-accent bg-accent/10' : 'border-accent-secondary text-accent-secondary bg-accent-secondary/10'}`}>
-                          {project.status}
-                        </div>
-                        <h3 className="font-display text-2xl font-bold uppercase tracking-tight group-hover/card:text-accent transition-colors duration-300">{project.name}</h3>
-                      </div>
-                      <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.3 }} className="text-text-muted self-end md:self-auto p-2 rounded-full border border-line group-hover/card:border-accent/50 group-hover/card:text-accent transition-colors">
-                        <ChevronDown size={20} />
-                      </motion.div>
+        <div className="hidden xl:block flex-1 overflow-y-auto pr-4 custom-scrollbar">
+          <h4 className="font-display text-[10px] text-text-muted uppercase tracking-widest mb-8">Projects</h4>
+          <ul className="space-y-8">
+            {allProjects.map((p, i) => {
+              const isActive = activeProjectId === p.id;
+              
+              return (
+                <li 
+                  key={p.id} 
+                  className="group cursor-pointer relative"
+                  onClick={() => handleScrollToSection(`project-${p.id}`)}
+                >
+                  {isActive && (
+                    <motion.div 
+                      layoutId="activeSidebarIndicator"
+                      className="absolute -left-4 top-1 bottom-1 w-[2px] bg-accent rounded-full"
+                    />
+                  )}
+                  <div className="flex items-start gap-4">
+                    <span className={`font-display text-sm font-bold transition-colors duration-300 ${isActive ? 'text-accent' : 'text-text-muted group-hover:text-text-primary'}`}>
+                      {String(p.id).padStart(2, '0')}
+                    </span>
+                    <div className="flex flex-col">
+                      <span className={`font-display text-[13px] tracking-wide uppercase leading-snug transition-colors duration-300 ${isActive ? 'text-text-primary' : 'text-text-muted group-hover:text-text-primary'}`}>
+                        {p.name.split(' ').map((word, j) => (
+                          <React.Fragment key={j}>
+                            {word}
+                            <br />
+                          </React.Fragment>
+                        ))}
+                      </span>
                     </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
-                    <p className="font-sans text-text-primary text-base md:text-lg leading-relaxed mb-6 font-medium">
-                      {project.mission}
-                    </p>
+        <div className="mt-auto hidden xl:block pt-10 border-t border-line/50">
+          <h4 className="font-display text-[10px] text-text-muted uppercase tracking-widest mb-6">Overview</h4>
+          <div className="space-y-3 mb-10">
+            <p className="font-sans text-xs text-text-muted flex justify-between"><span className="uppercase tracking-widest">Projects</span> <span className="text-text-primary font-display">{String(allProjects.length).padStart(2, '0')}</span></p>
+            <p className="font-sans text-xs text-text-muted flex justify-between"><span className="uppercase tracking-widest">Live</span> <span className="text-text-primary font-display">{String(liveCount).padStart(2, '0')}</span></p>
+            <p className="font-sans text-xs text-text-muted flex justify-between"><span className="uppercase tracking-widest">Prototypes</span> <span className="text-text-primary font-display">{String(prototypeCount).padStart(2, '0')}</span></p>
+          </div>
+          
+          <Link href="/#contact" className="inline-flex items-center gap-2 px-6 py-4 border border-line hover:border-accent text-text-primary hover:text-accent uppercase font-display font-semibold tracking-widest text-xs transition-colors group w-full justify-between">
+            LET'S TALK <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+      </aside>
 
-                    {/* Spec Sheet Stats (Always visible) */}
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-4 py-4 border-t border-line">
-                      <div className="flex flex-col">
-                        <span className="font-display text-[10px] text-text-muted uppercase tracking-widest mb-1 flex items-center gap-1"><Target size={12}/> Role</span>
-                        <span className="font-display text-sm text-text-primary uppercase truncate">{project.role}</span>
+      {/* Main Content */}
+      <main className="flex-1 relative z-10 w-full xl:min-w-0">
+        <div className="max-w-[1100px] mx-auto px-6 py-12 md:py-20 xl:p-24">
+          
+          {/* Header */}
+          <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-10 mb-16 xl:mb-24">
+            <div>
+              <div className="font-display text-accent text-sm tracking-widest mb-6">03 / PORTFOLIO</div>
+              <h1 className="font-display text-6xl md:text-8xl xl:text-[110px] font-bold uppercase leading-[0.85] tracking-tighter text-text-primary">
+                SELECTED<br />WORK
+              </h1>
+            </div>
+            
+            <div className="flex flex-col gap-8 xl:items-end">
+              <p className="font-display text-sm text-text-muted uppercase tracking-widest leading-relaxed max-w-[220px] xl:text-right">
+                DIGITAL PRODUCTS,<br />INTERFACES &<br />EXPERIENCES.
+              </p>
+              
+              {/* Filters */}
+              <div className="flex flex-col items-start xl:items-end gap-4 mt-4 xl:mt-8">
+                <span className="font-display text-[10px] text-text-muted uppercase tracking-widest">Filter Work</span>
+                <div className="flex gap-6 border-b border-line/50 pb-2">
+                  {filters.map((filter) => (
+                    <button
+                      key={filter}
+                      onClick={() => setActiveFilter(filter)}
+                      className={`relative font-display uppercase tracking-widest text-xs transition-colors duration-300 ${activeFilter === filter ? 'text-text-primary' : 'text-text-muted hover:text-text-primary'}`}
+                    >
+                      {filter}
+                      {activeFilter === filter && isClient && (
+                        <motion.div 
+                          layoutId="activePortfolioFilter" 
+                          className={`absolute -bottom-[9px] left-0 right-0 h-[2px] ${filter === 'PROTOTYPE' ? 'bg-accent-secondary' : 'bg-accent'}`} 
+                        />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div 
+              key={activeFilter}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {/* Featured Project */}
+              {featuredProject && (
+                <div id={`project-${featuredProject.id}`} className="mb-24 xl:mb-32">
+                  <div className="flex flex-col md:flex-row gap-8 md:items-end justify-between mb-8">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-6">
+                        <div className={`px-2 py-1 border text-[10px] font-mono tracking-widest uppercase rounded-sm flex items-center gap-2 ${featuredProject.status === 'LIVE' ? 'border-accent/30 text-accent bg-accent/5' : 'border-accent-secondary/30 text-accent-secondary bg-accent-secondary/5'}`}>
+                          <div className={`w-1.5 h-1.5 rounded-full ${featuredProject.status === 'LIVE' ? 'bg-accent' : 'bg-accent-secondary'}`} />
+                          {featuredProject.status} PROJECT
+                        </div>
                       </div>
-                      <div className="flex flex-col">
-                        <span className="font-display text-[10px] text-text-muted uppercase tracking-widest mb-1 flex items-center gap-1"><Activity size={12}/> Outcome</span>
-                        <span className="font-display text-sm text-text-primary uppercase truncate">{project.outcome}</span>
+                      
+                      <div className="flex items-baseline gap-6 mb-2">
+                        <span className="font-display text-accent text-3xl md:text-4xl font-bold tracking-tighter">
+                          {String(featuredProject.id).padStart(2, '0')}
+                        </span>
+                        <span className="font-display text-text-muted text-sm tracking-widest mb-1">
+                          / {String(allProjects.length).padStart(2, '0')}
+                        </span>
                       </div>
+
+                      <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-[0.9] tracking-tight max-w-[500px]">
+                        {featuredProject.name.split(' ').map((w, i) => <React.Fragment key={i}>{w}<br/></React.Fragment>)}
+                      </h2>
+                    </div>
+                    
+                    <div className="flex flex-col gap-6 max-w-[320px] shrink-0">
+                      <div className="flex flex-col gap-2">
+                        {featuredProject.techStack.slice(0, 2).map((tech, i) => (
+                          <div key={i} className="flex items-center gap-3 font-display text-[10px] text-text-muted uppercase tracking-widest">
+                            <span className="w-4 border-t border-line"></span> {tech}
+                          </div>
+                        ))}
+                      </div>
+                      <p className="font-sans text-sm text-text-muted leading-relaxed">
+                        {featuredProject.mission}
+                      </p>
+                      <a href={featuredProject.links.demo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 mt-2 text-accent hover:text-text-primary font-display font-semibold tracking-widest text-xs transition-colors uppercase group w-fit">
+                        VIEW PROJECT <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                      </a>
                     </div>
                   </div>
 
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: 'easeInOut' }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pt-6 mt-2 border-t border-line grid grid-cols-1 md:grid-cols-2 gap-8">
-                          
-                          {/* Left Column: Tech & Features */}
-                          <div className="space-y-6">
-                            <div>
-                              <h4 className="font-display text-xs text-text-muted uppercase tracking-widest mb-3 flex items-center gap-2"><Layers size={14}/> Technology Stack</h4>
-                              <div className="flex flex-wrap gap-2">
-                                {project.techStack.map(tech => (
-                                  <span key={tech} className="px-3 py-1 bg-bg-primary border border-line text-xs font-mono uppercase text-text-primary">{tech}</span>
-                                ))}
-                              </div>
-                            </div>
-                            
-                            <div>
-                              <h4 className="font-display text-xs text-text-muted uppercase tracking-widest mb-3">Key Features</h4>
-                              <ul className="space-y-2">
-                                {project.features.map(feature => (
-                                  <li key={feature} className="text-sm text-text-muted flex items-start gap-2">
-                                    <span className="text-accent mt-1">▹</span> {feature}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          </div>
-
-                          {/* Right Column: Challenges & Process */}
-                          <div className="space-y-6">
-                            <div>
-                              <h4 className="font-display text-xs text-text-muted uppercase tracking-widest mb-2">Development Challenges</h4>
-                              <p className="text-sm text-text-primary leading-relaxed border-l-2 border-line pl-3">{project.challenges}</p>
-                            </div>
-                            <div>
-                              <h4 className="font-display text-xs text-text-muted uppercase tracking-widest mb-2">Engineering Process</h4>
-                              <p className="text-sm text-text-muted leading-relaxed">{project.process}</p>
-                            </div>
-                          </div>
-
-                        </div>
-
-                        {/* Action Buttons */}
-                        <div className="flex flex-wrap items-center gap-4 mt-8 pt-6 border-t border-line">
-                          <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="group/btn relative overflow-hidden px-6 py-3 border border-accent text-accent uppercase font-display font-semibold tracking-widest text-xs transition-transform active:scale-95 flex items-center gap-2" style={{ clipPath: 'polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)' }} onClick={e => e.stopPropagation()}>
-                            <span className="relative z-10 group-hover/btn:text-bg-primary transition-colors duration-200 flex items-center gap-2">View Live <ExternalLink size={14}/></span>
-                            <div className="absolute inset-0 bg-accent transform -translate-x-full group-hover/btn:translate-x-0 transition-transform duration-200 ease-out" />
-                          </a>
-                          
-                          {project.links.github && project.links.github !== '#' && (
-                            <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="px-6 py-3 border border-line text-text-primary hover:border-text-primary hover:text-bg-primary hover:bg-text-primary uppercase font-display font-semibold tracking-widest text-xs transition-all active:scale-95 flex items-center gap-2" onClick={e => e.stopPropagation()}>
-                              <GithubIcon size={14}/> Repository
-                            </a>
-                          )}
-
-                          {project.links.caseStudy && project.links.caseStudy !== '#' && (
-                            <a href={project.links.caseStudy} target="_blank" rel="noopener noreferrer" className="px-6 py-3 text-text-muted hover:text-accent uppercase font-display font-semibold tracking-widest text-xs transition-all active:scale-95 flex items-center gap-2" onClick={e => e.stopPropagation()}>
-                              <FileText size={14}/> Case Study
-                            </a>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Featured Image */}
+                  <a href={featuredProject.links.demo} target="_blank" rel="noopener noreferrer" className="block relative w-full aspect-[16/10] md:aspect-[21/9] rounded-2xl overflow-hidden border border-line bg-bg-secondary group/img shadow-2xl shadow-black/50">
+                    <motion.div 
+                      className="w-full h-full"
+                      whileHover={{ scale: 1.02 }}
+                      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <img 
+                        src={featuredProject.image} 
+                        alt={featuredProject.name}
+                        className="w-full h-full object-cover opacity-90 group-hover/img:opacity-100 transition-opacity duration-700"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" fill="%23131316"><rect width="800" height="400" fill="%23131316"/><text x="50%" y="50%" fill="%238A8A93" font-family="sans-serif" font-size="16" text-anchor="middle" dy=".3em">${featuredProject.name} Preview</text></svg>`;
+                        }}
+                      />
+                    </motion.div>
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-black/0 group-hover/img:bg-black/20 transition-colors duration-500 flex items-center justify-center">
+                      <div className="opacity-0 group-hover/img:opacity-100 transform translate-y-4 group-hover/img:translate-y-0 transition-all duration-300 px-6 py-3 bg-bg-primary/90 text-text-primary text-xs font-display tracking-widest uppercase border border-line backdrop-blur-sm flex items-center gap-2 rounded-full shadow-xl shadow-black">
+                        Explore Project <ExternalLink size={14} />
+                      </div>
+                    </div>
+                  </a>
                 </div>
-              </motion.div>
-            );
-          })}
+              )}
+
+              {/* Project List */}
+              <div className="flex flex-col gap-4">
+                {listProjects.map((project, idx) => (
+                  <a 
+                    key={project.id}
+                    id={`project-${project.id}`}
+                    href={project.links.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col md:flex-row items-start md:items-center p-4 xl:p-6 bg-[#0E0E11] hover:bg-[#15151A] border border-line/50 hover:border-line rounded-2xl transition-all duration-500 relative overflow-hidden"
+                  >
+                    {/* Ambient Glow on Hover */}
+                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-700 pointer-events-none bg-gradient-to-r ${project.status === 'LIVE' ? 'from-accent' : 'from-accent-secondary'} to-transparent`} />
+
+                    {/* Left: Thumbnail */}
+                    <div className="w-full md:w-56 h-40 md:h-28 rounded-lg overflow-hidden border border-line/50 shrink-0 mb-4 md:mb-0 md:mr-8 relative bg-bg-secondary">
+                      <img 
+                        src={project.image} 
+                        alt={project.name}
+                        className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" fill="%23131316"><rect width="200" height="100" fill="%23131316"/></svg>`;
+                        }}
+                      />
+                    </div>
+
+                    {/* Middle: Status & Title */}
+                    <div className="flex-1 flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-8 min-w-0 w-full pr-4">
+                      <div className={`w-fit px-2 py-1 border text-[9px] font-mono tracking-widest uppercase rounded-sm flex items-center gap-1 ${project.status === 'LIVE' ? 'border-accent/30 text-accent' : 'border-accent-secondary/30 text-accent-secondary'}`}>
+                        {project.status}
+                      </div>
+                      
+                      <div className="flex items-center gap-4 min-w-0">
+                        <span className={`font-display text-2xl md:text-3xl font-bold transition-colors duration-300 ${project.status === 'LIVE' ? 'text-accent' : 'text-accent-secondary'} group-hover:text-text-primary`}>
+                          {String(project.id).padStart(2, '0')}
+                        </span>
+                        <h3 className="font-display text-lg md:text-xl font-semibold uppercase truncate text-text-primary group-hover:translate-x-1 transition-all duration-300">
+                          {project.name}
+                        </h3>
+                      </div>
+                    </div>
+
+                    {/* Right: Category & Arrow */}
+                    <div className="flex items-center justify-between w-full md:w-auto mt-6 md:mt-0 gap-8 pl-12 md:pl-0">
+                      <div className="flex flex-col">
+                        <span className="font-display text-[10px] text-text-muted uppercase tracking-widest hidden xl:block mb-1">Category</span>
+                        <span className="font-display text-xs text-text-muted uppercase max-w-[150px] leading-tight group-hover:text-text-primary transition-colors duration-300">
+                          {project.category}
+                        </span>
+                      </div>
+                      
+                      <div className="w-10 h-10 rounded-full border border-line flex items-center justify-center shrink-0 group-hover:bg-text-primary group-hover:text-bg-primary transition-all duration-300">
+                        <ArrowRight size={16} className="group-hover:-rotate-45 transition-transform duration-300" />
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Closing CTA */}
+          <div className="mt-32 xl:mt-48 pt-16 border-t border-line flex flex-col md:flex-row items-start md:items-center justify-between gap-10">
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-6 h-6 rounded border border-line flex items-center justify-center">
+                  <div className="w-2 h-2 bg-text-muted rounded-sm" />
+                </div>
+                <span className="font-display text-[10px] text-text-muted uppercase tracking-widest">Interested in working together?</span>
+              </div>
+              <p className="font-sans text-xl md:text-2xl text-text-primary max-w-lg">
+                I'm always open to discussing new projects and opportunities.
+              </p>
+            </div>
+            
+            <Link href="/#contact" className="group relative overflow-hidden px-8 py-4 border border-line bg-bg-secondary hover:border-accent transition-colors duration-300 flex items-center gap-4">
+              <span className="font-display uppercase tracking-widest text-sm text-text-primary group-hover:text-accent transition-colors duration-300 relative z-10">
+                START A PROJECT
+              </span>
+              <ArrowRight size={16} className="text-text-muted group-hover:text-accent group-hover:translate-x-1 transition-all duration-300 relative z-10" />
+            </Link>
+          </div>
+
         </div>
-      </div>
-    </section>
+      </main>
+    </div>
   );
 }
