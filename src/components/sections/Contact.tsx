@@ -1,168 +1,236 @@
 'use client';
 
-import React, { useRef, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail, ArrowRight } from 'lucide-react';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-const GithubIcon = ({ className, size }: { className?: string, size?: number }) => (
-  <svg width={size || 24} height={size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-
-const LinkedinIcon = ({ className, size }: { className?: string, size?: number }) => (
-  <svg width={size || 24} height={size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-
-const TwitterIcon = ({ className, size }: { className?: string, size?: number }) => (
-  <svg width={size || 24} height={size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
-  </svg>
-);
-
-const InstagramIcon = ({ className, size }: { className?: string, size?: number }) => (
-  <svg width={size || 24} height={size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-  </svg>
-);
-
-const WhatsappIcon = ({ className, size }: { className?: string, size?: number }) => (
-  <svg width={size || 24} height={size || 24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-  </svg>
-);
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Mail,
+  MessageSquare,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Clock,
+  MapPin,
+  Sparkles,
+} from 'lucide-react';
+import {
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  InstagramIcon,
+} from '@/components/Icons';
+import {
+  CurvedArrowRight,
+  HandDrawnCircle,
+  SketchStar,
+} from '@/components/HandDrawnAnnotations';
 
 export default function Contact() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const terminalRef = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (!terminalRef.current) return;
-    
-    gsap.fromTo(terminalRef.current,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          toggleActions: 'play none none none'
-        }
-      }
-    );
-  }, []);
+  const email = 'prathmeshbhilare52@gmail.com';
+  const whatsappUrl = 'https://wa.me/919022536817?text=Hi%20Prathmesh,%20I%20would%20like%20to%20discuss%20a%20project.';
+  const mailtoUrl = `mailto:${email}?subject=Project%20Inquiry%20via%20Portfolio&body=Hi%20Prathmesh,%0A%0AI%20would%20like%20to%20discuss%20a%20project.%0A%0A`;
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   return (
-    <section id="contact" ref={sectionRef} className="py-24 md:py-32 bg-bg-primary text-text-primary px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-12 border-b border-line pb-4 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <h2 className="font-display text-2xl md:text-3xl text-accent uppercase tracking-widest font-semibold">
-            05 / Pit Stop
-          </h2>
-          <p className="font-display text-xs text-text-muted uppercase tracking-widest">
-            Comms Channel Open
-          </p>
+    <section id="contact" className="py-24 sm:py-36 bg-bg-primary text-text-primary border-t border-line">
+      <div className="max-w-editorial mx-auto px-6 sm:px-10 lg:px-14">
+        
+        {/* Section Header */}
+        <div className="flex items-center gap-3 mb-6">
+          <span className="font-serif text-lg font-normal text-accent">06</span>
+          <span className="w-8 h-[1px] bg-line" />
+          <span className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-text-muted">
+            Get In Touch
+          </span>
         </div>
 
-        <div ref={terminalRef} className="bg-[#0A0A0C] border border-line p-6 md:p-12 font-mono relative overflow-hidden group shadow-2xl opacity-0 transform-gpu hover:border-accent/50 transition-colors duration-500">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* Scanline overlay */}
-          <div className="absolute inset-0 pointer-events-none z-30 opacity-[0.03] mix-blend-overlay" style={{ backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 4px)' }} />
+          {/* Left Column: Heading & Large Email Display */}
+          <div className="lg:col-span-7">
+            <h2 className="font-serif marginalia-section-title font-normal text-text-primary tracking-tight mb-6">
+              Have an idea <br />
+              <span className="italic font-normal text-accent underline decoration-accent-coral/40 decoration-wavy decoration-2 underline-offset-8">
+                worth building?
+              </span>
+            </h2>
 
-          {/* Terminal Header */}
-          <div className="flex justify-between items-center mb-8 md:mb-12 border-b border-line/30 pb-4">
-            <div className="flex gap-2">
-              <div className="w-3 h-3 rounded-full bg-line/50"></div>
-              <div className="w-3 h-3 rounded-full bg-line/50"></div>
-              <div className="w-3 h-3 rounded-full bg-line/50"></div>
-            </div>
-            <div className="text-[10px] text-text-muted uppercase tracking-widest">
-              Term_v2.0.4
-            </div>
-          </div>
-          
-          {/* Terminal Content */}
-          <div className="text-text-muted text-xs md:text-sm mb-12 space-y-2 relative z-10">
-            <p className="flex items-center gap-2"><span className="text-accent">&gt;</span> INITIATING SECURE CONNECTION...</p>
-            <p className="flex items-center gap-2"><span className="text-accent">&gt;</span> ESTABLISHING HANDSHAKE...</p>
-            <p className="flex items-center gap-2"><span className="text-accent">&gt;</span> STATUS: <span className="text-accent-secondary animate-pulse">ONLINE</span></p>
-            <p className="flex items-center gap-2"><span className="text-accent">&gt;</span> AWAITING TRANSMISSION<span className="animate-ping inline-block w-2 h-4 bg-accent ml-1 translate-y-1"></span></p>
-          </div>
-          
-          <div className="relative z-10 mb-16 md:mb-24 group/email inline-block w-full overflow-hidden">
-            <p className="text-xs text-text-muted uppercase tracking-widest mb-4 flex items-center gap-2">
-              <Mail size={14} className="text-accent" /> Direct Link
+            <p className="text-base sm:text-lg md:text-xl text-text-muted font-sans font-light leading-relaxed max-w-xl mb-8">
+              Let&apos;s turn your next idea into something useful. Whether you need a full web application,
+              a business flagship, or an AI tool, I&apos;m always glad to talk scope and possibilities.
             </p>
-            <a href="mailto:prathmeshbhilare52@gmail.com" className="block font-display text-[15px] sm:text-xl md:text-4xl lg:text-5xl font-bold uppercase tracking-tighter text-text-primary transition-all duration-500 hover:text-accent active:scale-95 relative truncate">
-              prathmeshbhilare52@gmail.com
-              <div className="h-1 w-0 bg-accent transition-all duration-500 group-hover/email:w-full mt-2" />
-            </a>
+
+            {/* Handwritten Note with Arrow */}
+            <div className="flex items-center gap-3 mb-8">
+              <span className="font-handwritten text-accent text-2xl font-medium">
+                feel free to reach out directly →
+              </span>
+              <SketchStar className="w-5 h-5 text-accent-coral" color="#E2455F" />
+            </div>
+
+            {/* Prominent Email Box */}
+            <div className="p-6 sm:p-8 bg-bg-secondary border border-line rounded-sm mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <span className="text-xs uppercase tracking-widest font-sans font-medium text-text-muted block mb-1">
+                  Direct Email Address
+                </span>
+                <a
+                  href={mailtoUrl}
+                  className="font-serif text-xl sm:text-2xl text-text-primary hover:text-accent transition-colors font-medium break-all"
+                >
+                  {email}
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-line hover:border-text-primary bg-white text-text-primary text-xs font-sans font-medium rounded-full transition-all active:scale-95 shadow-sm"
+                  title="Copy email to clipboard"
+                  aria-label="Copy email address"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={14} className="text-emerald-600" />
+                      <span className="text-emerald-700">Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={14} />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+                <a
+                  href={mailtoUrl}
+                  className="inline-flex items-center gap-1 px-4 py-2 bg-text-primary hover:bg-accent text-white text-xs font-sans font-medium rounded-full transition-all active:scale-95 shadow-sm"
+                >
+                  <span>Open Email</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </div>
+
+            {/* Communication Expectations */}
+            <div className="flex flex-wrap items-center gap-6 text-xs text-text-muted font-sans">
+              <span className="flex items-center gap-2">
+                <Clock size={13} className="text-accent" />
+                Response time: under 12 hours
+              </span>
+              <span className="flex items-center gap-2">
+                <MapPin size={13} className="text-accent" />
+                Maharashtra, India (UTC +5:30)
+              </span>
+            </div>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10 border-t border-line/30 pt-8">
-            <a href="https://github.com/PrathmeshBhilare" target="_blank" rel="noopener noreferrer" className="group/link flex items-center justify-between p-4 bg-bg-primary/30 border border-line hover:border-accent transition-all duration-300 active:scale-[0.98]">
-              <div className="flex items-center gap-3">
-                <GithubIcon size={20} className="text-text-muted group-hover/link:text-text-primary transition-colors" />
-                <span className="font-display text-sm uppercase tracking-widest text-text-primary">GitHub</span>
-              </div>
-              <ArrowRight size={16} className="text-text-muted group-hover/link:text-accent transform group-hover/link:translate-x-1 transition-all" />
-            </a>
 
-            <a href="https://www.linkedin.com/in/prathmesh-bhilare-a81159253/" target="_blank" rel="noopener noreferrer" className="group/link flex items-center justify-between p-4 bg-bg-primary/30 border border-line hover:border-accent transition-all duration-300 active:scale-[0.98]">
-              <div className="flex items-center gap-3">
-                <LinkedinIcon size={20} className="text-text-muted group-hover/link:text-text-primary transition-colors" />
-                <span className="font-display text-sm uppercase tracking-widest text-text-primary">LinkedIn</span>
+          {/* Right Column: Channels & Socials */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            
+            {/* WhatsApp Direct Card */}
+            <div className="p-6 sm:p-8 bg-white border border-line rounded-sm shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs uppercase tracking-widest font-sans font-semibold text-text-muted">
+                  Instant Messaging
+                </span>
+                <span className="font-handwritten text-emerald-600 text-lg">
+                  fastest response ✦
+                </span>
               </div>
-              <ArrowRight size={16} className="text-text-muted group-hover/link:text-accent transform group-hover/link:translate-x-1 transition-all" />
-            </a>
 
-            <a href="https://x.com/BTCxknight" target="_blank" rel="noopener noreferrer" className="group/link flex items-center justify-between p-4 bg-bg-primary/30 border border-line hover:border-accent transition-all duration-300 active:scale-[0.98]">
-              <div className="flex items-center gap-3">
-                <TwitterIcon size={20} className="text-text-muted group-hover/link:text-text-primary transition-colors" />
-                <span className="font-display text-sm uppercase tracking-widest text-text-primary">X (Twitter)</span>
-              </div>
-              <ArrowRight size={16} className="text-text-muted group-hover/link:text-accent transform group-hover/link:translate-x-1 transition-all" />
-            </a>
+              <h3 className="font-serif text-xl sm:text-2xl text-text-primary font-normal mb-2">
+                Chat on WhatsApp
+              </h3>
+              <p className="text-xs text-text-muted font-sans leading-relaxed mb-6">
+                Prefer a quick casual chat or voice note to discuss your project? Feel free to reach out anytime.
+              </p>
 
-            <a href="https://wa.me/919022536817" target="_blank" rel="noopener noreferrer" className="group/link flex items-center justify-between p-4 bg-bg-primary/30 border border-line hover:border-accent transition-all duration-300 active:scale-[0.98]">
-              <div className="flex items-center gap-3">
-                <WhatsappIcon size={20} className="text-text-muted group-hover/link:text-text-primary transition-colors" />
-                <div className="grid overflow-hidden">
-                  <span className="font-display text-sm uppercase tracking-widest text-text-primary col-start-1 row-start-1 transition-transform duration-300 group-hover/link:-translate-y-full">WhatsApp</span>
-                  <span className="font-display text-sm uppercase tracking-widest text-accent col-start-1 row-start-1 translate-y-full transition-transform duration-300 group-hover/link:translate-y-0 whitespace-nowrap">+91 9022536817</span>
-                </div>
-              </div>
-              <ArrowRight size={16} className="text-text-muted group-hover/link:text-accent transform group-hover/link:translate-x-1 transition-all" />
-            </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-between w-full p-3.5 bg-bg-secondary hover:bg-emerald-50 border border-line hover:border-emerald-500/40 rounded-sm text-xs font-sans font-medium text-text-primary transition-all duration-200 group"
+              >
+                <span className="flex items-center gap-2">
+                  <MessageSquare size={16} className="text-emerald-600" />
+                  <span>+91 9022536817</span>
+                </span>
+                <ArrowUpRight size={14} className="text-text-muted group-hover:text-emerald-700 transition-colors" />
+              </a>
+            </div>
 
-            <a href="https://www.instagram.com/prathmesh.py?igsh=MWJrM2psY3hqNXBwbQ==" target="_blank" rel="noopener noreferrer" className="group/link flex items-center justify-between p-4 bg-bg-primary/30 border border-line hover:border-accent transition-all duration-300 active:scale-[0.98]">
-              <div className="flex items-center gap-3">
-                <InstagramIcon size={20} className="text-text-muted group-hover/link:text-text-primary transition-colors" />
-                <span className="font-display text-sm uppercase tracking-widest text-text-primary">Instagram</span>
+            {/* Verified Public Profiles Card */}
+            <div className="p-6 sm:p-8 bg-white border border-line rounded-sm shadow-[0_2px_8px_rgba(0,0,0,0.02)]">
+              <span className="text-xs uppercase tracking-widest font-sans font-semibold text-text-muted block mb-4">
+                Verified Channels &amp; Code
+              </span>
+
+              <div className="grid grid-cols-2 gap-3 text-xs font-sans">
+                <a
+                  href="https://github.com/PrathmeshBhilare"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-bg-secondary border border-line hover:border-accent rounded-sm flex items-center justify-between group transition-colors"
+                >
+                  <span className="flex items-center gap-2 text-text-primary group-hover:text-accent">
+                    <GithubIcon size={14} />
+                    GitHub
+                  </span>
+                  <ArrowUpRight size={13} className="text-text-muted group-hover:text-accent transition-colors" />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/prathmesh-bhilare-a81159253/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-bg-secondary border border-line hover:border-accent rounded-sm flex items-center justify-between group transition-colors"
+                >
+                  <span className="flex items-center gap-2 text-text-primary group-hover:text-accent">
+                    <LinkedinIcon size={14} />
+                    LinkedIn
+                  </span>
+                  <ArrowUpRight size={13} className="text-text-muted group-hover:text-accent transition-colors" />
+                </a>
+
+                <a
+                  href="https://x.com/BTCxknight"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-bg-secondary border border-line hover:border-accent rounded-sm flex items-center justify-between group transition-colors"
+                >
+                  <span className="flex items-center gap-2 text-text-primary group-hover:text-accent">
+                    <TwitterIcon size={14} />
+                    X / Twitter
+                  </span>
+                  <ArrowUpRight size={13} className="text-text-muted group-hover:text-accent transition-colors" />
+                </a>
+
+                <a
+                  href="https://www.instagram.com/prathmeshbuilds?cplk=d3dhN2Rxcng0Mng5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-bg-secondary border border-line hover:border-accent rounded-sm flex items-center justify-between group transition-colors"
+                >
+                  <span className="flex items-center gap-2 text-text-primary group-hover:text-accent">
+                    <InstagramIcon size={14} />
+                    Instagram
+                  </span>
+                  <ArrowUpRight size={13} className="text-text-muted group-hover:text-accent transition-colors" />
+                </a>
               </div>
-              <ArrowRight size={16} className="text-text-muted group-hover/link:text-accent transform group-hover/link:translate-x-1 transition-all" />
-            </a>
+            </div>
+
           </div>
 
-          <div className="absolute -bottom-10 -right-10 md:-bottom-16 md:-right-16 text-[120px] md:text-[200px] font-display font-bold text-line/10 md:text-line/10 opacity-30 md:opacity-100 pointer-events-none select-none z-0">
-            05
-          </div>
         </div>
+
       </div>
     </section>
   );

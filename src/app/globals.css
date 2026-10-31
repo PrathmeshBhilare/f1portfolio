@@ -3,13 +3,33 @@
 @import "tailwindcss/utilities";
 
 :root {
-  --bg-primary: #0A0A0B;
-  --bg-secondary: #131316;
-  --accent: #FF4E00;
-  --accent-secondary: #00E5FF;
-  --text-primary: #F5F5F5;
-  --text-muted: #8A8A93;
-  --line: #26262B;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F7F6F3;
+  --text-primary: #121214;
+  --text-muted: #666666;
+  --accent: #7D84EF;
+  --accent-hover: #676EDD;
+  --accent-coral: #E2455F;
+  --accent-coral-hover: #CC334C;
+  --line: #DCDAD4;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {
@@ -17,25 +37,35 @@ body {
   background-color: var(--bg-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Lenis smooth scrolling defaults */
-html.lenis, html.lenis body {
-  height: auto;
+::selection {
+  background-color: #7D84EF;
+  color: #FFFFFF;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+/* Fluid display heading clamp */
+.marginalia-hero-title {
+  font-size: clamp(3.8rem, 14vw, 11.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+.marginalia-section-title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-.lenis.lenis-stopped {
-  overflow: hidden;
+/* Subtle focus styles for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+/* Custom dashed border */
+.border-hand-dashed {
+  border-style: dashed;
+  border-width: 1.5px;
 }

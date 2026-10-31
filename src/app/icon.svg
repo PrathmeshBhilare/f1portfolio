@@ -1,13 +1,8 @@
-<svg width="512" height="512" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Top Left Block -->
-  <path d="M0 0 L60 0 L0 60 Z" fill="#FF5A00" />
-  
-  <!-- Inner Racing Line -->
-  <path d="M70 0 L100 0 L0 100 L0 70 Z" fill="#FF5A00" />
-  
-  <!-- Outer Racing Line -->
-  <path d="M10 100 L40 100 L100 40 L100 10 Z" fill="#FF5A00" />
-  
-  <!-- Bottom Right Apex -->
-  <path d="M50 100 L100 100 L100 50 Z" fill="#FF5A00" />
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="128" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="464" height="464" rx="104" stroke="#DCDAD4" stroke-width="12"/>
+  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="'DM Serif Display', Georgia, serif" font-size="220" font-weight="400" fill="#121214" letter-spacing="-6">
+    PB
+  </text>
+  <circle cx="360" cy="330" r="18" fill="#7D84EF"/>
 </svg>

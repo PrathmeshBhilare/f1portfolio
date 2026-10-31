@@ -1,29 +1,56 @@
-import type { Metadata } from "next";
-import { Inter, Chakra_Petch } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { DM_Serif_Display, Poppins, Caveat } from "next/font/google";
 import "./globals.css";
 import clsx from "clsx";
-import { AudioProvider } from "@/context/AudioContext";
-import CustomCursor from "@/components/CustomCursor";
-import AudioToggle from "@/components/AudioToggle";
-import SmoothScroll from "@/components/SmoothScroll";
-import SectionIndicator from "@/components/SectionIndicator";
 
-const inter = Inter({
+const dmSerifDisplay = DM_Serif_Display({
+  weight: ["400"],
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-serif",
   display: "swap",
 });
 
-const chakraPetch = Chakra_Petch({
+const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-chakra-petch",
+  variable: "--font-sans",
   display: "swap",
 });
 
+const caveat = Caveat({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-handwritten",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#FFFFFF",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Developer Portfolio | F1 Inspired",
-  description: "A high-performance developer portfolio",
+  title: "Prathmesh Bhilare — Full-stack Developer & AI/ML Engineer",
+  description: "Personal editorial portfolio of Prathmesh Bhilare. Thoughtful digital products, web applications, and AI-powered experiences.",
+  keywords: [
+    "Prathmesh Bhilare",
+    "Full-stack Developer",
+    "AI/ML Engineer",
+    "Web Developer India",
+    "Next.js",
+    "React",
+    "Python",
+    "Machine Learning",
+    "PWA Developer",
+    "Editorial Portfolio"
+  ],
+  authors: [{ name: "Prathmesh Bhilare" }],
+  openGraph: {
+    title: "Prathmesh Bhilare — Portfolio",
+    description: "Thoughtful digital products, web applications, and AI-powered experiences.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -32,22 +59,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
         className={clsx(
-          inter.variable,
-          chakraPetch.variable,
-          "font-sans bg-bg-primary text-text-primary antialiased"
+          dmSerifDisplay.variable,
+          poppins.variable,
+          caveat.variable,
+          "font-sans bg-bg-primary text-text-primary antialiased min-h-screen selection:bg-accent selection:text-white"
         )}
       >
-        <AudioProvider>
-          <SmoothScroll>
-            <CustomCursor />
-            <AudioToggle />
-            <SectionIndicator />
-            {children}
-          </SmoothScroll>
-        </AudioProvider>
+        {children}
       </body>
     </html>
   );
