@@ -249,6 +249,6 @@ export const prathmeshMarginaliaData = {
 From high-performance web applications and responsive PWAs to custom AI integrations, I partner directly with founders and teams to bring ideas to life.
 
 I'm open for freelance client projects and full-time opportunities. Let's build something thoughtful together.`,
-  sections: ['cover', 'hello', 'education', 'skills', 'projects', 'cases', 'facts', 'thanks'],
+  sections: ['cover', 'hello', 'education', 'skills', 'services', 'projects', 'cases', 'facts', 'thanks'],
 };
 
