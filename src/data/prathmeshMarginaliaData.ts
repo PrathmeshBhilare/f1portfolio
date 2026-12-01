@@ -24,8 +24,8 @@ export const prathmeshMarginaliaData = {
       circled: true,
     },
     {
-      title: 'B.Tech in Computer Science & Engineering',
-      place: 'Dr. D. Y. Patil Pratishthan, Pune',
+      title: 'BTech in AIML',
+      place: '',
       period: '2022 — 26',
     },
     {
@@ -242,7 +242,7 @@ export const prathmeshMarginaliaData = {
   links: [
     { label: 'GitHub', href: 'https://github.com/PrathmeshBhilare' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/prathmesh-bhilare-469b76251' },
-    { label: 'Instagram', href: 'https://www.instagram.com/prathmeshbuilds?cplk=d3dhN2Rxcng0Mng5' },
+    { label: 'Instagram', href: 'https://www.instagram.com/prathmesh.py/' },
   ],
   letter: `I'm a developer who genuinely cares about both technical execution and the human experience.
 

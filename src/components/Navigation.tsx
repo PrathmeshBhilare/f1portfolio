@@ -2,18 +2,25 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { businessConfig } from '@/config/business';
 
 const navLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#work', label: 'Work' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#projects', label: 'Work' },
+  { href: '/about', label: 'About Us' },
+  { href: '/contact', label: 'Contact Us' },
 ];
 
-export default function Navigation() {
+export default function Navigation({
+  alwaysVisible = true,
+}: {
+  alwaysVisible?: boolean;
+}) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -22,6 +29,7 @@ export default function Navigation() {
       setScrolled(window.scrollY > 80);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -49,59 +57,73 @@ export default function Navigation() {
     };
   }, [mobileMenuOpen]);
 
+  const isVisible = alwaysVisible || scrolled || mobileMenuOpen;
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-line/70 py-4 shadow-[0_2px_12px_rgba(0,0,0,0.02)] opacity-100 translate-y-0'
+      className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isVisible
+          ? 'bg-[#ecebe7]/95 backdrop-blur-md border-b border-[#DCDAD4] py-4 shadow-[0_2px_12px_rgba(0,0,0,0.02)] opacity-100 translate-y-0'
           : 'opacity-0 -translate-y-full pointer-events-none py-4'
       }`}
     >
-      <div className="max-w-editorial mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between">
+      <div className="max-w-editorial mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between gap-4">
         {/* Left: Name / Wordmark */}
         <Link
           href="/"
-          className="group flex items-baseline gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
-          aria-label="Prathmesh Bhilare — Home"
+          className="group flex items-baseline gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D84EF] rounded-sm"
+          aria-label={`${businessConfig.providerName} — Home`}
         >
-          <span className="font-serif text-2xl sm:text-2xl font-normal text-text-primary tracking-tight group-hover:text-accent transition-colors duration-200">
-            Prathmesh Bhilare
+          <span className="font-serif text-xl sm:text-2xl font-normal text-[#242426] tracking-tight group-hover:text-[#7D84EF] transition-colors duration-200">
+            {businessConfig.providerName}
           </span>
-          <span className="hidden sm:inline font-handwritten text-accent text-lg font-medium transform -rotate-3 group-hover:rotate-0 transition-transform duration-200">
+          <span className="hidden sm:inline font-handwritten text-[#7D84EF] text-lg font-medium transform -rotate-3 group-hover:rotate-0 transition-transform duration-200">
             (developer)
           </span>
         </Link>
 
         {/* Right: Desktop Navigation */}
         <nav
-          className="hidden md:flex items-center gap-9 text-sm font-medium text-text-muted font-sans"
+          className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium text-[#666666] font-sans"
           aria-label="Main Navigation"
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="hover:text-text-primary transition-colors duration-200 relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm group"
-            >
-              <span>{link.label}</span>
-              <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-accent transition-all duration-200 group-hover:w-full" />
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive =
+              link.href !== '/' &&
+              !link.href.startsWith('/#') &&
+              pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`hover:text-[#242426] transition-colors duration-200 relative py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D84EF] rounded-sm group ${
+                  isActive ? 'text-[#242426] font-semibold' : ''
+                }`}
+              >
+                <span>{link.label}</span>
+                <span
+                  className={`absolute bottom-0 left-0 h-[1.5px] bg-[#7D84EF] transition-all duration-200 ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                  }`}
+                />
+              </Link>
+            );
+          })}
 
-          <a
-            href="mailto:prathmeshbhilare52@gmail.com"
-            className="inline-flex items-center gap-1.5 px-4 py-2 border border-line hover:border-accent bg-bg-secondary hover:bg-white text-text-primary hover:text-accent text-xs font-medium uppercase tracking-wider rounded-full transition-all duration-200 shadow-none hover:shadow-sm"
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#DCDAD4] hover:border-[#7D84EF] bg-[#FAF8F5] hover:bg-white text-[#242426] hover:text-[#7D84EF] text-xs font-medium uppercase tracking-wider rounded-full transition-all duration-200"
           >
-            <span>Say Hello</span>
+            <span>Start a Project</span>
             <ArrowUpRight size={13} />
-          </a>
+          </Link>
         </nav>
 
         {/* Mobile Hamburger Toggle */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-text-primary hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm transition-colors"
+          className="md:hidden p-2 text-[#242426] hover:text-[#7D84EF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D84EF] rounded-sm transition-colors"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileMenuOpen}
         >
@@ -117,34 +139,52 @@ export default function Navigation() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden bg-white border-b border-line shadow-lg overflow-hidden"
+            className="md:hidden bg-[#FAF8F5] border-b border-[#DCDAD4] shadow-lg overflow-hidden max-h-[85vh] overflow-y-auto"
           >
-            <div className="px-6 py-8 flex flex-col gap-6">
-              <nav className="flex flex-col gap-4 font-serif text-2xl">
+            <div className="px-6 py-7 flex flex-col gap-6">
+              <nav className="flex flex-col gap-3 font-serif text-2xl" aria-label="Mobile Navigation">
                 {navLinks.map((link) => (
-                  <a
+                  <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="text-text-primary hover:text-accent transition-colors py-2 border-b border-line/40 flex items-center justify-between"
+                    className="text-[#242426] hover:text-[#7D84EF] transition-colors py-2 border-b border-[#DCDAD4]/60 flex items-center justify-between"
                   >
                     <span>{link.label}</span>
-                    <ArrowUpRight size={18} className="text-text-muted" />
-                  </a>
+                    <ArrowUpRight size={18} className="text-[#666666]" />
+                  </Link>
                 ))}
               </nav>
 
-              <div className="pt-2 flex flex-col gap-3">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#666666] font-sans font-semibold mb-2.5">
+                  Legal &amp; Policies
+                </p>
+                <div className="grid grid-cols-2 gap-2 text-xs font-sans">
+                  {businessConfig.legalPages.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="px-3 py-2 bg-white border border-[#DCDAD4] rounded-sm text-[#242426] hover:border-[#7D84EF]"
+                    >
+                      {item.shortLabel}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-1 flex flex-col gap-3">
                 <a
-                  href="mailto:prathmeshbhilare52@gmail.com"
+                  href={`mailto:${businessConfig.email}`}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-text-primary text-white text-sm font-medium rounded-full"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#242426] text-white text-sm font-medium rounded-full"
                 >
-                  <span>prathmeshbhilare52@gmail.com</span>
+                  <span>{businessConfig.email}</span>
                   <ArrowUpRight size={15} />
                 </a>
-                <p className="font-handwritten text-center text-accent text-lg">
-                  available for freelance &amp; full-time work ✦
+                <p className="font-handwritten text-center text-[#7D84EF] text-lg">
+                  serving India, UAE (Dubai) &amp; global clients ✦
                 </p>
               </div>
             </div>
