@@ -51,6 +51,9 @@ export const metadata: Metadata = {
     description: "Thoughtful digital products, web applications, and AI-powered experiences.",
     type: "website",
   },
+  verification: {
+    google: "l2iDuYo-hOxqeoB2fsleIgVwDY8hzUixXkZCsY8ZuQ0",
+  },
 };
 
 export default function RootLayout({
