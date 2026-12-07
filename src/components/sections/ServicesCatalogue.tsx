@@ -1,367 +1,386 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  Briefcase,
-  UtensilsCrossed,
-  QrCode,
-  ShoppingBag,
-  AppWindow,
-  Smartphone,
-  Sparkles,
-  UserCheck,
-  Building2,
-  Home,
-  LayoutGrid,
-  FileText,
-  CalendarCheck,
-  Search,
-  Cpu,
-  ArrowUpRight,
-  CheckCircle2,
-  Send,
-  ExternalLink,
-} from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 
-export interface ServiceItem {
-  id: string;
-  name: string;
-  categoryId: string;
-  categoryName: string;
-  icon: React.ElementType;
-  description: string;
-  deliverables: string[];
-  proofBadge: string;
-  proofNote?: string;
-  previewUrl?: string;
-  tag: string;
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
 }
 
-export interface ServiceCategory {
+export interface ProjectReference {
+  name: string;
+  label: string;
+  url: string;
+}
+
+export interface EditorialService {
+  number: string;
   id: string;
   title: string;
-  subtitle: string;
-  handwrittenDoodle: string;
-  accentColor: string;
-  badgeTone: string;
-  services: ServiceItem[];
+  shortDescription: string;
+  detailedDescription: string;
+  deliverables: string[];
+  technologies: string[];
+  examples?: ProjectReference[];
 }
 
-export const servicesCatalogueData: ServiceCategory[] = [
+export interface ServiceGroup {
+  number: string;
+  id: string;
+  title: string;
+  shortTitle: string;
+  summary: string;
+  services: EditorialService[];
+}
+
+export const editorialServiceGroups: ServiceGroup[] = [
   {
-    id: 'flagships',
-    title: 'Brand Flagships & Commercial Websites',
-    subtitle: 'High-conversion, authoritative digital presences built to establish immediate credibility and convert high-value visitors.',
-    handwrittenDoodle: 'craft, speed & storytelling',
-    accentColor: '#7D84EF',
-    badgeTone: 'border-[#7D84EF]/30 bg-[#7D84EF]/10 text-[#545BE8]',
+    number: '01',
+    id: 'websites-digital-presence',
+    title: 'Websites & Digital Presence',
+    shortTitle: 'Websites',
+    summary:
+      'Editorial, brand-focused and commercial websites crafted to represent businesses clearly and convert visitors across desktop and mobile.',
     services: [
       {
+        number: '01',
         id: 'business-websites',
-        name: 'Business Websites',
-        categoryId: 'flagships',
-        categoryName: 'Brand Flagships',
-        icon: Briefcase,
-        description:
-          'High-performance corporate flagships engineered for companies, exporters, and founders. Designed to communicate market authority, present offerings with clarity, and capture qualified inbound commercial inquiries.',
+        title: 'Business Websites',
+        shortDescription:
+          'Custom responsive company websites built to present services, build trust and capture client enquiries.',
+        detailedDescription:
+          'Thoughtfully structured websites tailored for local businesses, showrooms, service providers and growing companies. Designed to present offerings clearly, communicate business credibility and give visitors straightforward paths to contact or visit.',
         deliverables: [
-          'Custom responsive design & Next.js SSR architecture',
-          'Corporate branding alignment & executive team profiles',
-          'Inbound lead capture pipeline with email / webhook dispatch',
-          'Lighthouse 95+ performance, security & cross-browser QA',
+          'Responsive multi-section layout across desktop, tablet and mobile',
+          'Product, collection or service overview pages',
+          'Business location, hours and direct contact integration',
+          'Accessible semantic markup and clean metadata setup',
         ],
-        proofBadge: 'Jagdamb Logistics',
-        proofNote: 'Commercial Agro-Export Portal',
-        previewUrl: 'https://jagdambgloballogistics.vercel.app/',
-        tag: 'Commercial Flagship',
+        technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
+        examples: [
+          {
+            name: 'Pooja Furniture',
+            label: 'Website Prototype',
+            url: 'https://pooja-furniture.prathmeshbuids.workers.dev/',
+          },
+        ],
       },
       {
+        number: '02',
         id: 'restaurant-hotel-websites',
-        name: 'Restaurant & Hotel Websites',
-        categoryId: 'flagships',
-        categoryName: 'Hospitality & Dining',
-        icon: UtensilsCrossed,
-        description:
-          'Atmospheric, visually appetizing websites for dining establishments, boutique hotels, and culinary brands. Showcases rich food imagery, live branch timings, location maps, and direct table reservation funnels.',
+        title: 'Restaurant & Hotel Websites',
+        shortDescription:
+          'Atmospheric digital storefronts for cafes, restaurants and hospitality brands showcasing menu, ambience and location.',
+        detailedDescription:
+          'Inviting hospitality websites designed around photography, menu presentation, venue ambience and clear visitor details. Helps patrons browse dishes, discover the space and find directions effortlessly from mobile devices.',
         deliverables: [
-          'High-resolution food & ambiance visual showcase',
-          'Live operating hours, Google Maps locator & branch details',
-          'Frictionless table reservations & event inquiry intake',
-          'Mobile-first layout optimized for hungry on-the-go patrons',
+          'Brand introduction and venue ambience gallery',
+          'Categorized menu showcase readable on mobile screens',
+          'Opening hours, location details and contact links',
+          'Mobile-friendly responsive layout',
         ],
-        proofBadge: "Panu's Momos",
-        proofNote: 'Culinary Brand Experience',
-        previewUrl: 'https://momo-web.prathmeshbhilare52.workers.dev/',
-        tag: 'Hospitality & Dining',
+        technologies: ['React', 'Tailwind CSS', 'Lucide Icons', 'Cloudflare Workers'],
+        examples: [
+          {
+            name: 'Club O7 Cafe',
+            label: 'Website Prototype',
+            url: 'https://club-o7-cafe.prathmeshbuids.workers.dev/',
+          },
+          {
+            name: 'Cafe Brewtopia',
+            label: 'Website Prototype',
+            url: 'https://cafe-brewtopia-sta.prathmeshbuids.workers.dev/',
+          },
+        ],
       },
       {
+        number: '03',
         id: 'portfolio-websites',
-        name: 'Portfolio Websites',
-        categoryId: 'flagships',
-        categoryName: 'Personal Brand',
-        icon: UserCheck,
-        description:
-          'Editorial, personality-infused digital portfolios designed for senior specialists, creators, and consultants. Elevates your body of work through bespoke typography, deep case study breakdowns, and verified career credentials.',
+        title: 'Portfolio Websites',
+        shortDescription:
+          'Editorial personal websites for developers, designers, founders and consultants to present work with clarity.',
+        detailedDescription:
+          'Custom portfolio websites built around strong typography, structured case studies and intentional pacing rather than generic templates. Organizes projects, background and contact channels into a cohesive personal publication.',
         deliverables: [
-          'Bespoke editorial layouts & custom typography pairing',
-          'Case study deep-dives with verified metrics & client proofs',
-          'Curriculum Vitae download & interactive skills taxonomy',
-          'Custom micro-interactions and tactile editorial paper tone',
+          'Custom editorial typography and visual hierarchy',
+          'Project showcase and case study structure',
+          'Curriculum vitae and capabilities overview',
+          'Clean navigation and responsive reading experience',
         ],
-        proofBadge: 'Prathmesh Portfolio',
-        proofNote: 'Editorial Marginalia Experience',
-        tag: 'Editorial Showcase',
+        technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
       },
       {
+        number: '04',
         id: 'animated-websites',
-        name: 'Animated Websites',
-        categoryId: 'flagships',
-        categoryName: 'Interactive Motion',
-        icon: Sparkles,
-        description:
-          'Fluid, cinematic web experiences powered by GSAP, ScrollTrigger, and GPU-accelerated motion. Transforms static pages into memorable interactive journeys that captivate modern audiences without sacrificing page speed.',
+        title: 'Animated Websites',
+        shortDescription:
+          'Scroll-driven and interactive websites using measured motion to support storytelling and usability.',
+        detailedDescription:
+          'Web experiences enhanced with restrained scroll choreography, hover transitions and SVG motion using GSAP and Motion for React. Every animation is tuned for responsiveness and honours reduced-motion user preferences.',
         deliverables: [
-          'Physics-based scroll animations & pinned storytelling scenes',
-          'Interactive SVG morphing, hand-drawn vector doodles & ink trails',
-          'Zero-jank 60FPS transitions with strict Web Vitals compliance',
-          'Full accessibility support with prefers-reduced-motion honor',
+          'Scroll-triggered section and typography reveals',
+          'Interactive transitions and hover states',
+          'Consistent frame pacing across modern browsers',
+          'Support for prefers-reduced-motion accessibility settings',
         ],
-        proofBadge: 'Marginalia GSAP',
-        proofNote: 'Scroll-Triggered Motion Suite',
-        tag: 'Cinematic Motion',
+        technologies: ['GSAP', 'ScrollTrigger', 'Framer Motion', 'React', 'SVG'],
       },
     ],
   },
   {
-    id: 'applications',
-    title: 'Custom Web & Mobile Applications',
-    subtitle: 'Scalable full-stack software, mobile-first PWAs, and database-driven business platforms engineered for daily production use.',
-    handwrittenDoodle: 'scalable code & 0KB app stores',
-    accentColor: '#E2455F',
-    badgeTone: 'border-[#E2455F]/30 bg-[#E2455F]/10 text-[#C22843]',
+    number: '02',
+    id: 'web-mobile-applications',
+    title: 'Web & Mobile Applications',
+    shortTitle: 'Applications',
+    summary:
+      'Interactive software, installable web apps, mobile builds and digital storefronts engineered around practical user flows.',
     services: [
       {
+        number: '05',
         id: 'web-applications',
-        name: 'Web Applications',
-        categoryId: 'applications',
-        categoryName: 'Full-Stack Software',
-        icon: AppWindow,
-        description:
-          'Production-grade web software tailored with secure user authentication, complex relational state, dynamic dashboards, and reliable REST / GraphQL backend APIs built for scale.',
+        title: 'Web Applications',
+        shortDescription:
+          'Interactive full-stack web software with user accounts, dashboards, state management and structured backends.',
+        detailedDescription:
+          'Custom web applications tailored to specific workflows—combining clean frontend interfaces with authentication, database persistence and REST API integration when projects require dynamic user or admin functionality.',
         deliverables: [
-          'Full-stack Next.js, React & TypeScript production systems',
-          'Secure OAuth authentication & role-based access control (RBAC)',
-          'Real-time database integration (Supabase, PostgreSQL, Prisma)',
-          'Interactive data visualizers, dashboards & responsive state',
+          'Interactive frontend views and multi-step user workflows',
+          'User authentication and role-aware access where needed',
+          'Database schema design and API endpoints',
+          'Clean code architecture built for ongoing iteration',
         ],
-        proofBadge: 'FX Legacy Hub',
-        proofNote: 'Financial Education Platform',
-        previewUrl: 'https://fx-legacyy.vercel.app/',
-        tag: 'Full-Stack Platform',
+        technologies: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase'],
+        examples: [
+          {
+            name: 'Salon PWA',
+            label: 'Live Web Application',
+            url: 'https://salon-app-orpin-eight.vercel.app/',
+          },
+        ],
       },
       {
+        number: '06',
         id: 'android-applications',
-        name: 'Android Applications',
-        categoryId: 'applications',
-        categoryName: 'Mobile Software',
-        icon: Smartphone,
-        description:
-          'High-performance mobile applications and Progressive Web Apps (PWAs) installable directly on Android devices with 0KB app-store friction, offline storage, and native touch gesture handling.',
+        title: 'Android Applications',
+        shortDescription:
+          'Mobile-first Android experiences and installable Progressive Web Apps built for everyday smartphone use.',
+        detailedDescription:
+          'Mobile software tailored for Android users—spanning mobile-first Progressive Web Apps that can be added to device home screens as well as Android-focused application builds with responsive touch navigation.',
         deliverables: [
-          'Instant home-screen installation on Android & iOS without app store fees',
-          'Service worker background caching for offline responsiveness',
-          'Tactile touch swipe gestures, bottom modal sheets & haptics',
-          'Seamless background sync and instant over-the-air feature updates',
+          'Touch-friendly mobile UI and thumb-zone navigation',
+          'Home-screen installable PWA support where applicable',
+          'Local state and asset caching for smoother repeat visits',
+          'Responsive layout tested across common mobile screen sizes',
         ],
-        proofBadge: 'Salon PWA',
-        proofNote: 'Mobile Specialist Booking PWA',
-        previewUrl: 'https://salon-app-orpin-eight.vercel.app/',
-        tag: 'Mobile & PWA',
+        technologies: ['React', 'Next.js', 'TypeScript', 'Progressive Web App (PWA)'],
+        examples: [
+          {
+            name: 'Salon PWA',
+            label: 'Live Mobile PWA',
+            url: 'https://salon-app-orpin-eight.vercel.app/',
+          },
+        ],
       },
       {
+        number: '07',
         id: 'custom-business-applications',
-        name: 'Custom Business Applications',
-        categoryId: 'applications',
-        categoryName: 'Operations & AI',
-        icon: Cpu,
-        description:
-          'Tailor-made internal business engines, operational portals, and automated data pipelines designed to replace clumsy spreadsheets and automate mission-critical company workflows.',
+        title: 'Custom Business Applications',
+        shortDescription:
+          'Tailored internal tools, client portals and operational software built around your team’s daily processes.',
+        detailedDescription:
+          'Dedicated internal applications built to replace scattered manual spreadsheets and repetitive coordination. Scoped directly around how your business handles records, requests, scheduling or reporting.',
         deliverables: [
-          'Bespoke operational backends, admin tools & inventory monitors',
-          'Third-party software APIs (CRMs, payment gateways, ERP webhooks)',
-          'Automated data ingestion, validation pipelines & CSV/PDF exports',
-          'Applied AI integration: semantic search & automated text analysis',
+          'Custom admin panels and operational views',
+          'Structured data entry, filtering and export tools',
+          'Integration with existing email or messaging tools',
+          'Documentation and clean project handover',
         ],
-        proofBadge: 'FactVerify AI Engine',
-        proofNote: 'Automated Claim Verification',
-        tag: 'Enterprise Tooling',
+        technologies: ['Next.js', 'TypeScript', 'React', 'REST APIs', 'SQL'],
       },
       {
+        number: '08',
         id: 'ecommerce-websites',
-        name: 'E-commerce Websites',
-        categoryId: 'applications',
-        categoryName: 'Digital Commerce',
-        icon: ShoppingBag,
-        description:
-          'High-converting online retail experiences featuring lightning-fast product filtering, seamless shopping carts, automated inventory tracking, and frictionless checkout funnels.',
+        title: 'E-commerce Websites',
+        shortDescription:
+          'Digital storefronts and catalog websites showcasing product ranges, categories and customer purchasing or inquiry flows.',
+        detailedDescription:
+          'Structured online storefronts designed to organize product collections clearly, guide buyers across categories and support cart, checkout or direct showroom enquiry workflows based on business needs.',
         deliverables: [
-          'Dynamic product catalog with instant category & tag filtering',
-          'Secure payment gateway checkout (Stripe, Razorpay, UPI, Cards)',
-          'Automated order confirmation, invoice generation & notification webhooks',
-          'Optimized sub-2-second checkout funnel designed to reduce drop-offs',
+          'Clean category browsing and product presentation pages',
+          'Shopping cart, inquiry or payment gateway integration',
+          'Mobile-first product galleries and clear calls to action',
+          'Easy-to-update product catalog structure',
         ],
-        proofBadge: 'Commerce Engine',
-        proofNote: 'Conversion-Engineered Checkout',
-        tag: 'Digital Commerce',
+        technologies: ['React', 'Tailwind CSS', 'Next.js', 'Cloudflare Workers'],
+        examples: [
+          {
+            name: 'Alishan Furniture',
+            label: 'Storefront Website Prototype',
+            url: 'https://alishan-furniture.prathmeshbuids.workers.dev/',
+          },
+        ],
       },
     ],
   },
   {
-    id: 'real-estate',
+    number: '03',
+    id: 'real-estate-property-portals',
     title: 'Real Estate & Property Portals',
-    subtitle: 'Prestigious architectural showcases, property inventory search engines, and high-intent buyer inquiry capture systems.',
-    handwrittenDoodle: 'high-intent property inquiries',
-    accentColor: '#2E8555',
-    badgeTone: 'border-[#2E8555]/30 bg-[#2E8555]/10 text-[#1B633C]',
+    shortTitle: 'Real Estate',
+    summary:
+      'Focused web presences for builders, property listings and visual architectural showcases built for clarity on desktop and mobile.',
     services: [
       {
+        number: '09',
         id: 'real-estate-developer-websites',
-        name: 'Real Estate Developer Websites',
-        categoryId: 'real-estate',
-        categoryName: 'Builder Portals',
-        icon: Building2,
-        description:
-          'Prestigious digital flagships for real estate developers and builders showcasing upcoming townships, luxury towers, master plans, construction timelines, and RERA certifications.',
+        title: 'Real Estate Developer Websites',
+        shortDescription:
+          'Dedicated websites for builders and developers showcasing residential or commercial projects, specifications and site-visit enquiries.',
+        detailedDescription:
+          'Clean digital flagships tailored for real estate developers to present upcoming and completed developments, floor configurations, project amenities, location context and direct buyer enquiry channels.',
         deliverables: [
-          'Architectural township & project overview with interactive site plans',
-          'Interactive floor plan viewers with specification downloads',
-          'RERA compliance documentation, approvals & construction tracker',
-          'VIP private site-visit booking & investor brochure request funnels',
+          'Project overview and development highlight sections',
+          'Unit configurations, floor plans and brochure downloads',
+          'Location advantages and map integration',
+          'Site-visit request and buyer enquiry options',
         ],
-        proofBadge: 'Developer Flagship',
-        proofNote: 'Master-Planned Township Showcase',
-        tag: 'Developer Flagship',
+        technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
       },
       {
+        number: '10',
         id: 'property-listing-websites',
-        name: 'Property Listing Websites',
-        categoryId: 'real-estate',
-        categoryName: 'Brokerage Portals',
-        icon: Home,
-        description:
-          'Feature-rich property search portals and brokerage directories equipped with multi-parameter filtering, interactive neighborhood maps, and instant agent communication channels.',
+        title: 'Property Listing Websites',
+        shortDescription:
+          'Organized property directories with category filtering, unit detail views and direct agent contact options.',
+        detailedDescription:
+          'Structured listing portals that help prospective buyers and tenants filter available properties by configuration, budget range or locality, inspect property photos and reach out quickly.',
         deliverables: [
-          'Faceted search by BHK, layout configuration, area, and locality',
-          'Rich property showcase pages with image galleries and amenity tags',
-          'Direct WhatsApp chat integration & instant callback request buttons',
-          'Interactive location maps highlighting schools, transit & hospitals',
+          'Property filtering by type, configuration and location',
+          'Detailed property pages with specifications and galleries',
+          'Direct WhatsApp, phone and email inquiry actions',
+          'Responsive mobile browsing for buyers on the move',
         ],
-        proofBadge: 'Listing Directory',
-        proofNote: 'Interactive Property Search',
-        tag: 'Search & Directory',
+        technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
       },
       {
+        number: '11',
         id: 'project-showcase-galleries',
-        name: 'Project Showcase & Galleries',
-        categoryId: 'real-estate',
-        categoryName: 'Visual Architecture',
-        icon: LayoutGrid,
-        description:
-          'Visual-first presentation galleries and architectural suites with fullscreen image lightboxes, before/after renovation sliders, video flythroughs, and interactive elevation plans.',
+        title: 'Project Showcase & Galleries',
+        shortDescription:
+          'Visual presentation websites focused on showcasing architectural spaces, showrooms and curated work cleanly.',
+        detailedDescription:
+          'Image-led web showcases designed for interior studios, furniture showrooms, builders and creative businesses that rely on clean visual presentation and distraction-free photo browsing.',
         deliverables: [
-          'High-resolution masonry galleries with progressive lazy loading',
-          'Fullscreen touch lightbox with pinch-to-zoom and keyboard controls',
-          'Interactive Before & After sliders for project staging and renovations',
-          'Smooth video tour embeds & unit blueprint inspection tools',
+          'Curated responsive photo and collection grids',
+          'Clean category tabs and project detail views',
+          'Optimized image delivery for faster loading',
+          'Direct enquiry links paired with featured work',
         ],
-        proofBadge: 'Architectural Gallery',
-        proofNote: 'High-Res Presentation Suite',
-        tag: 'Visual Media Suite',
+        technologies: ['React', 'Tailwind CSS', 'Next.js', 'Cloudflare Workers'],
       },
     ],
   },
   {
-    id: 'growth',
-    title: 'Customer Flows, Lead Gen & Local Growth',
-    subtitle: 'Frictionless customer conversion tools, automated scheduling engines, and complete search engine dominance.',
-    handwrittenDoodle: 'traffic, bookings & inquiries',
-    accentColor: '#C06C2E',
-    badgeTone: 'border-[#C06C2E]/30 bg-[#C06C2E]/10 text-[#9E531D]',
+    number: '04',
+    id: 'business-automation-growth-tools',
+    title: 'Business Automation & Growth Tools',
+    shortTitle: 'Automation & Growth',
+    summary:
+      'Practical digital utilities—from QR digital menus and appointment booking flows to enquiry pipelines and local search setup.',
     services: [
       {
+        number: '12',
         id: 'digital-menu-cards',
-        name: 'Digital Menu Cards',
-        categoryId: 'growth',
-        categoryName: 'Smart Hospitality',
-        icon: QrCode,
-        description:
-          'Contactless, interactive digital menus accessible in seconds via QR code scanning. Features instant dietary filters, chef specials, appetizing dish photography, and quick ordering.',
+        title: 'Digital Menu Cards',
+        shortDescription:
+          'Mobile-first online menu showcases accessible directly via QR codes or web links with clean category organization.',
+        detailedDescription:
+          'Easy-to-read digital menus built for cafes, food outlets and restaurants so guests can scan and browse categorized items, descriptions and specials comfortably on their own phones.',
         deliverables: [
-          'Instant QR code scan launch with zero downloads or registration',
-          'Veg / Non-Veg / Vegan / Gluten-free badges & allergen disclosures',
-          'Lightweight CMS for effortless dish updates, chef specials & availability',
-          'Direct WhatsApp order dispatch or table ordering integration',
+          'Clean category-based item and beverage listing',
+          'Mobile-first typography for effortless reading',
+          'QR-ready live URL with quick loading',
+          'Venue hours, address and contact integration',
         ],
-        proofBadge: "Panu's Digital Menu",
-        proofNote: 'QR Code Mobile Menu',
-        previewUrl: 'https://momo-web.prathmeshbhilare52.workers.dev/',
-        tag: 'Smart QR Menu',
+        technologies: ['React', 'Tailwind CSS', 'Lucide Icons', 'Cloudflare Workers'],
+        examples: [
+          {
+            name: 'Club O7 Cafe',
+            label: 'Website Prototype (Menu)',
+            url: 'https://club-o7-cafe.prathmeshbuids.workers.dev/',
+          },
+          {
+            name: 'Cafe Brewtopia',
+            label: 'Website Prototype (Menu)',
+            url: 'https://cafe-brewtopia-sta.prathmeshbuids.workers.dev/',
+          },
+        ],
       },
       {
+        number: '13',
         id: 'appointment-scheduling',
-        name: 'Appointment Scheduling',
-        categoryId: 'growth',
-        categoryName: 'Booking Engines',
-        icon: CalendarCheck,
-        description:
-          'Self-service appointment booking platforms with real-time calendar availability, specialist selection, automated calendar sync, and SMS/WhatsApp booking confirmation.',
+        title: 'Appointment Scheduling',
+        shortDescription:
+          'Structured online booking flows enabling clients to select services, time slots or specialists without manual calls.',
+        detailedDescription:
+          'Self-service booking interfaces tailored for salons, studios, clinics and consultation-led businesses so customers can pick services, choose preferred times and submit bookings cleanly.',
         deliverables: [
-          'Interactive date and time slot selector with live availability checks',
-          'Multi-specialist or staff member selection with custom service durations',
-          'Automated .ics calendar invitations & instant notification alerts',
-          'Rescheduling rules, buffer times, and cancellation policy workflows',
+          'Service and specialist selection interface',
+          'Date and time slot selection workflow',
+          'Clear booking summary and confirmation feedback',
+          'Mobile-first flow tailored for quick completion',
         ],
-        proofBadge: 'Salon PWA Booking',
-        proofNote: 'Instant Specialist Scheduling',
-        previewUrl: 'https://salon-app-orpin-eight.vercel.app/',
-        tag: 'Automated Booking',
+        technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+        examples: [
+          {
+            name: 'Salon PWA',
+            label: 'Live Booking PWA',
+            url: 'https://salon-app-orpin-eight.vercel.app/',
+          },
+        ],
       },
       {
+        number: '14',
         id: 'lead-generation-enquiry-forms',
-        name: 'Lead Generation & Enquiry Forms',
-        categoryId: 'growth',
-        categoryName: 'Conversion Funnels',
-        icon: FileText,
-        description:
-          'High-converting, multi-step inquiry funnels engineered with smart progressive disclosure, client-side validation, spam honeypots, and direct webhook routing to your sales team.',
+        title: 'Lead Generation & Enquiry Forms',
+        shortDescription:
+          'Focused enquiry forms and WhatsApp or email intake flows designed to turn website visitors into actionable leads.',
+        detailedDescription:
+          'Clear, frictionless contact and enquiry flows with clean validation and direct routing to email or WhatsApp—helping businesses capture structured customer requests instead of missing messages.',
         deliverables: [
-          'Multi-step progressive enquiry forms that maximize completion rates',
-          'Real-time input validation, smart phone formatting & error states',
-          'Instant lead dispatch to Email, WhatsApp, Google Sheets, or CRM webhooks',
-          'Built-in spam prevention, honeypot fields & zero-captcha user friction',
+          'Validated enquiry forms tailored to required fields',
+          'Direct WhatsApp and email handoff links',
+          'Clear confirmation states for users',
+          'Responsive layout placed naturally within user journeys',
         ],
-        proofBadge: 'Jagdamb RFQ Funnel',
-        proofNote: 'Global Export Trade Pipeline',
-        previewUrl: 'https://jagdambgloballogistics.vercel.app/',
-        tag: 'Lead Capture',
+        technologies: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS'],
+        examples: [
+          {
+            name: 'Pooja Furniture',
+            label: 'Website Prototype (Enquiry)',
+            url: 'https://pooja-furniture.prathmeshbuids.workers.dev/',
+          },
+        ],
       },
       {
+        number: '15',
         id: 'seo-google-business-profile-setup',
-        name: 'SEO & Google Business Profile Setup',
-        categoryId: 'growth',
-        categoryName: 'Search Visibility',
-        icon: Search,
-        description:
-          'End-to-end local and technical search engine optimization paired with official Google Business Profile setup to ensure your business dominates Google Maps and organic search rankings.',
+        title: 'SEO & Google Business Profile Setup',
+        shortDescription:
+          'Foundational on-page search structure, clean metadata and Google Business Profile setup for local discoverability.',
+        detailedDescription:
+          'Practical search setup focused on getting technical fundamentals right: clean semantic headings, page titles and meta descriptions, sitemap configuration and an accurate Google Business Profile listing.',
         deliverables: [
-          'Complete Google Business Profile (GBP) verification & category optimization',
-          'Structured JSON-LD schema markup, OpenGraph social cards & sitemaps',
-          'Local citation consistency & automated Google Maps review funnel',
-          'Google Search Console & Google Analytics 4 performance tracking setup',
+          'Page titles, meta descriptions and Open Graph setup',
+          'Semantic heading hierarchy and crawlable structure',
+          'Sitemap and basic search indexing configuration',
+          'Google Business Profile setup with accurate details',
         ],
-        proofBadge: 'Technical SEO Suite',
-        proofNote: 'Search Engine Architecture',
-        tag: 'Organic Growth',
+        technologies: ['Semantic HTML', 'Next.js Metadata', 'Open Graph', 'Google Business Profile'],
       },
     ],
   },
@@ -374,324 +393,510 @@ export default function ServicesCatalogue({
   onContact?: () => void;
   isStandalone?: boolean;
 }) {
-  const [activeTab, setActiveTab] = useState<string>('all');
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [activeCategory, setActiveCategory] = useState<string>(editorialServiceGroups[0].id);
+  const [expandedServiceId, setExpandedServiceId] = useState<string | null>(
+    editorialServiceGroups[0].services[0].id
+  );
 
-  const filterTabs = [
-    { id: 'all', label: 'All Services', count: 15 },
-    { id: 'flagships', label: 'Websites & Flagships', count: 4 },
-    { id: 'applications', label: 'Web & Mobile Apps', count: 4 },
-    { id: 'real-estate', label: 'Real Estate Portals', count: 3 },
-    { id: 'growth', label: 'Growth & Booking Tools', count: 4 },
-  ];
+  // Word split helper for "What I Build."
+  const headlineWords = ['What', 'I', 'Build.'];
 
-  const handleContactClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (onContact) {
-      onContact();
-    } else {
-      const contactEl = document.getElementById('thanks') || document.getElementById('contact');
-      if (contactEl) {
-        contactEl.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.location.href = 'mailto:prathmeshbhilare52@gmail.com';
+  useLayoutEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      // A. Heading word-by-word reveal
+      const words = el.querySelectorAll('.svc-word');
+      if (words.length) {
+        gsap.set(words, { yPercent: 105, opacity: 0 });
+        gsap.to(words, {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: 'expo.out',
+          stagger: 0.08,
+          scrollTrigger: {
+            trigger: el.querySelector('.svc-hero'),
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
       }
+
+      // B. Staggered reveal for each category block's rows
+      el.querySelectorAll('.svc-category-block').forEach((block) => {
+        const rows = block.querySelectorAll('.svc-row');
+        if (!rows.length) return;
+        gsap.set(rows, { y: 18, opacity: 0 });
+        gsap.to(rows, {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: 'power3.out',
+          stagger: 0.06,
+          scrollTrigger: {
+            trigger: block,
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
+  // D. Highlight active category based on scroll position
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const sections = Array.from(el.querySelectorAll<HTMLElement>('[data-svc-category]'));
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Pick the topmost intersecting category section
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible.length > 0) {
+          const catId = visible[0].target.getAttribute('data-svc-category');
+          if (catId) setActiveCategory(catId);
+        }
+      },
+      {
+        rootMargin: '-18% 0px -62% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleCategoryClick = (categoryId: string) => {
+    setActiveCategory(categoryId);
+    const target = rootRef.current?.querySelector<HTMLElement>(
+      `[data-svc-category="${categoryId}"]`
+    );
+    if (!target) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const top = target.getBoundingClientRect().top + window.scrollY - 88;
+    if (prefersReducedMotion) {
+      window.scrollTo(0, top);
+      return;
+    }
+
+    const pluginsMap = gsap.plugins as unknown as Record<string, unknown> | undefined;
+    const hasScrollToPlugin = Boolean(pluginsMap?.scrollTo);
+    if (hasScrollToPlugin) {
+      gsap.to(window, {
+        scrollTo: { y: top, autoKill: true },
+        duration: 0.9,
+        ease: 'power3.inOut',
+      });
+    } else {
+      window.scrollTo({ top, behavior: 'smooth' });
     }
   };
 
-  const displayedCategories =
-    activeTab === 'all'
-      ? servicesCatalogueData
-      : servicesCatalogueData.filter((cat) => cat.id === activeTab);
+  const toggleService = (serviceId: string) => {
+    setExpandedServiceId((prev) => (prev === serviceId ? null : serviceId));
+  };
+
+  const handleContactClick = (e: React.MouseEvent) => {
+    if (onContact) {
+      e.preventDefault();
+      onContact();
+    }
+  };
 
   return (
     <div
+      ref={rootRef}
       id="services"
-      className={`w-full max-w-[1480px] mx-auto ${
-        isStandalone ? 'py-16 sm:py-24 px-4 sm:px-8 lg:px-12' : ''
+      className={`w-full max-w-[1520px] mx-auto ${
+        isStandalone ? 'py-16 sm:py-24 px-6 sm:px-10 lg:px-14' : ''
       }`}
     >
-      {/* Editorial Header */}
-      <div className="mb-12 sm:mb-16 pb-8 border-b border-[#242426]/12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-3 mb-3">
-              <span className="font-handwritten text-[#7D84EF] text-2xl font-medium">
-                ~ universal solutions
-              </span>
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-sans font-semibold tracking-wider uppercase border border-[#7D84EF]/30 bg-[#7D84EF]/10 text-[#545BE8]">
-                Complete Catalogue
-              </span>
-            </div>
-
-            <div className="relative inline-block">
-              <h2 className="font-serif text-[clamp(42px,5.8vw,88px)] leading-[0.96] text-[#242426] tracking-tight">
-                Services Catalogue.
-              </h2>
-              {/* Handwritten underline flourish */}
-              <svg
-                className="w-full max-w-[320px] h-4 mt-2 text-[#7D84EF]"
-                viewBox="0 0 300 20"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 14C85 4 195 2 296 12M50 16C120 18 210 16 260 14"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-
-            <p className="mt-4 text-sm sm:text-base font-sans font-light text-[#242426]/70 max-w-2xl leading-relaxed">
-              Explore 15 specialized capabilities across commercial websites, full-stack software,
-              real estate portals, and automated customer growth tools. Built with clean code,
-              measurable performance, and direct founder collaboration.
-            </p>
-          </div>
-
-          {/* Quick handwritten note card */}
-          <div className="hidden lg:block bg-white/70 backdrop-blur-sm border border-[#242426]/10 p-5 rounded-xl max-w-xs shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
-            <span className="font-handwritten text-[#7D84EF] text-xl block mb-1">
-              (engineered for results)
-            </span>
-            <p className="text-xs font-sans text-[#242426]/75 leading-relaxed">
-              Every digital solution is custom architected with Next.js, TypeScript, and modern APIs.
-              Clean architecture with zero templates or bloat.
-            </p>
-          </div>
+      {/* Editorial Section Header */}
+      <header className="svc-hero pb-12 sm:pb-16 lg:pb-20 border-b border-[#242426]/16">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-8">
+          <span className="text-[11px] sm:text-xs uppercase tracking-[0.22em] font-sans font-medium text-[#242426]/65">
+            2026 — SERVICES &amp; CAPABILITIES
+          </span>
+          <span className="font-handwritten text-[#7D84EF] text-xl sm:text-2xl font-medium">
+            editorial service index
+          </span>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex items-center gap-2 mt-8 overflow-x-auto pb-2 scrollbar-none">
-          {filterTabs.map((tab) => {
-            const isActive = activeTab === tab.id;
+        <h2
+          className="font-serif text-[clamp(52px,9.2vw,148px)] leading-[0.92] tracking-[-0.02em] text-[#242426] font-normal"
+          aria-label="What I Build."
+        >
+          {headlineWords.map((word) => (
+            <span
+              key={word}
+              className="inline-block overflow-hidden align-bottom mr-[0.24em] last:mr-0 pb-[0.06em]"
+            >
+              <span className="svc-word inline-block">{word}</span>
+            </span>
+          ))}
+        </h2>
+
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <p className="lg:col-span-7 text-base sm:text-xl font-sans font-light text-[#242426]/78 leading-relaxed max-w-2xl">
+            Digital experiences, intelligent software and custom business solutions engineered to
+            solve real-world problems.
+          </p>
+          <div className="lg:col-span-5 lg:text-right text-xs font-sans tracking-[0.12em] uppercase text-[#242426]/55">
+            15 Capabilities · 04 Disciplines · Click any row to inspect
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile / Tablet Compact Horizontal Category Navigation (non-sticky so it never obstructs content) */}
+      <nav
+        aria-label="Service Categories Mobile Navigation"
+        className="lg:hidden py-5 border-b border-[#242426]/16 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="flex items-center gap-6 min-w-max pr-4">
+          {editorialServiceGroups.map((group) => {
+            const isActive = activeCategory === group.id;
             return (
               <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-sans whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                key={group.id}
+                type="button"
+                onClick={() => handleCategoryClick(group.id)}
+                className={`group flex items-baseline gap-2 pb-1.5 border-b-2 transition-colors whitespace-nowrap text-left ${
                   isActive
-                    ? 'bg-[#242426] text-white shadow-sm font-medium'
-                    : 'bg-white/80 hover:bg-white text-[#242426]/80 border border-[#242426]/10'
+                    ? 'border-[#7D84EF] text-[#242426]'
+                    : 'border-transparent text-[#242426]/55 hover:text-[#242426]'
                 }`}
               >
-                <span>{tab.label}</span>
-                <span
-                  className={`text-[11px] px-1.5 py-0.2 rounded-full ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-[#242426]/5 text-[#242426]/60'
-                  }`}
-                >
-                  {tab.count}
+                <span className="text-[11px] font-sans tracking-wider text-[#7D84EF]">
+                  {group.number}
+                </span>
+                <span className="text-sm font-sans font-medium">{group.shortTitle}</span>
+                <span className="text-[11px] font-sans opacity-60">
+                  ({group.services.length})
                 </span>
               </button>
             );
           })}
         </div>
-      </div>
+      </nav>
 
-      {/* Services Grid Organized by Distinct Categories */}
-      <div className="space-y-16 sm:space-y-20">
-        {displayedCategories.map((category) => (
-          <div key={category.id} className="relative">
-            {/* Category Header Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 mb-8 border-b border-[#242426]/12">
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span
-                  className="w-3 h-3 rounded-full"
-                  style={{ backgroundColor: category.accentColor }}
-                />
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#242426] font-normal tracking-tight">
-                  {category.title}
-                </h3>
-                <span className="font-handwritten text-lg text-[#7D84EF]">
-                  ~ {category.handwrittenDoodle}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm font-sans text-[#242426]/65 max-w-md">
-                {category.subtitle}
-              </p>
-            </div>
+      {/* Main Two-Column Editorial Service Explorer */}
+      <div className="pt-10 sm:pt-14 lg:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        {/* Desktop Sticky Vertical Category Sidebar */}
+        <aside className="hidden lg:block lg:col-span-4 lg:sticky lg:top-24 self-start">
+          <div className="pr-6">
+            <span className="block text-[11px] uppercase tracking-[0.2em] font-sans font-medium text-[#242426]/55 mb-6">
+              Categories
+            </span>
 
-            {/* Grid of Service Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-6 sm:gap-8">
-              {category.services.map((service, sIdx) => {
-                const IconComponent = service.icon;
+            <nav aria-label="Service Categories" className="space-y-1 border-l border-[#242426]/15">
+              {editorialServiceGroups.map((group) => {
+                const isActive = activeCategory === group.id;
                 return (
-                  <div
-                    key={service.id}
-                    className="group bg-white border border-[#242426]/12 hover:border-[#7D84EF] rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_12px_36px_rgba(0,0,0,0.06)] relative overflow-hidden"
+                  <button
+                    key={group.id}
+                    type="button"
+                    onClick={() => handleCategoryClick(group.id)}
+                    className={`w-full text-left pl-5 py-3.5 relative transition-all duration-200 group flex items-start justify-between gap-4 ${
+                      isActive
+                        ? 'text-[#242426]'
+                        : 'text-[#242426]/55 hover:text-[#242426]'
+                    }`}
                   >
-                    {/* Top Accent Stripe on hover */}
-                    <div
-                      className="absolute top-0 left-0 right-0 h-1 transition-transform duration-300 transform origin-left scale-x-0 group-hover:scale-x-100"
-                      style={{ backgroundColor: category.accentColor }}
+                    {/* Active Left Indicator Bar */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-[-1px] top-2 bottom-2 w-[2px] transition-all duration-300 ${
+                        isActive ? 'bg-[#7D84EF] opacity-100' : 'bg-transparent opacity-0'
+                      }`}
                     />
 
-                    <div>
-                      {/* Top Bar: Icon + Category Badge + Service Sequence */}
-                      <div className="flex items-start justify-between gap-4 mb-5">
-                        <div className="flex items-center gap-3.5">
-                          <div
-                            className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105"
-                            style={{
-                              backgroundColor: `${category.accentColor}14`,
-                              color: category.accentColor,
-                            }}
-                          >
-                            <IconComponent size={24} strokeWidth={1.8} />
-                          </div>
+                    <div className="flex items-baseline gap-3">
+                      <span
+                        className={`text-xs font-sans tracking-wider transition-colors ${
+                          isActive ? 'text-[#7D84EF] font-semibold' : 'text-[#242426]/45'
+                        }`}
+                      >
+                        {group.number}
+                      </span>
+                      <span
+                        className={`font-serif text-xl xl:text-[22px] leading-snug transition-transform duration-200 ${
+                          isActive ? 'translate-x-1 font-normal' : 'group-hover:translate-x-1'
+                        }`}
+                      >
+                        {group.title}
+                      </span>
+                    </div>
 
-                          <div>
-                            <span
-                              className={`inline-block px-2 py-0.5 rounded-md text-[11px] font-sans font-medium uppercase tracking-wider border ${category.badgeTone}`}
+                    <span className="text-[11px] font-sans tracking-wider text-[#242426]/50 pt-1 shrink-0">
+                      {String(group.services.length).padStart(2, '0')}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="mt-10 pt-6 border-t border-[#242426]/12">
+              <p className="font-handwritten text-[#7D84EF] text-xl leading-snug">
+                scope &amp; milestones are always agreed in writing before development begins
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        {/* Editorial Expandable Service Rows */}
+        <div className="lg:col-span-8 space-y-16 sm:space-y-20">
+          {editorialServiceGroups.map((group) => (
+            <section
+              key={group.id}
+              data-svc-category={group.id}
+              aria-labelledby={`cat-heading-${group.id}`}
+              className="svc-category-block scroll-mt-24"
+            >
+              {/* Category Header */}
+              <div className="pb-5 border-b border-[#242426]">
+                <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-xs font-sans tracking-[0.16em] text-[#7D84EF] font-semibold">
+                      {group.number}
+                    </span>
+                    <h3
+                      id={`cat-heading-${group.id}`}
+                      className="font-serif text-2xl sm:text-3xl text-[#242426] font-normal tracking-tight"
+                    >
+                      {group.title}
+                    </h3>
+                  </div>
+                  <span className="text-xs font-sans text-[#242426]/55 shrink-0">
+                    {group.services.length} services
+                  </span>
+                </div>
+                <p className="mt-2.5 text-sm font-sans font-light text-[#242426]/70 max-w-2xl leading-relaxed">
+                  {group.summary}
+                </p>
+              </div>
+
+              {/* Service Rows */}
+              <div>
+                {group.services.map((service) => {
+                  const isOpen = expandedServiceId === service.id;
+                  const panelId = `service-panel-${service.id}`;
+
+                  return (
+                    <div
+                      key={service.id}
+                      className="svc-row border-b border-[#242426]/16 transition-colors duration-200"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => toggleService(service.id)}
+                        className="w-full py-6 sm:py-7 text-left group flex items-start sm:items-center justify-between gap-5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7D84EF]"
+                      >
+                        <div className="flex items-baseline gap-4 sm:gap-7 min-w-0 flex-1">
+                          <span className="text-xs font-sans tracking-[0.12em] text-[#242426]/45 group-hover:text-[#7D84EF] transition-colors shrink-0 pt-1">
+                            {service.number}
+                          </span>
+
+                          <div className="min-w-0 flex-1">
+                            <h4
+                              className={`font-serif text-[clamp(24px,3vw,36px)] leading-[1.1] tracking-tight font-normal transition-all duration-200 ${
+                                isOpen
+                                  ? 'text-[#7D84EF]'
+                                  : 'text-[#242426] group-hover:text-[#7D84EF] group-hover:translate-x-1'
+                              }`}
                             >
-                              {service.tag}
-                            </span>
+                              {service.title}
+                            </h4>
+                            <p className="mt-2 text-sm font-sans font-light text-[#242426]/70 leading-relaxed max-w-2xl">
+                              {service.shortDescription}
+                            </p>
                           </div>
                         </div>
 
-                        {/* Sequence indicator in handwritten script */}
-                        <span className="font-handwritten text-[#7D84EF] text-xl font-medium opacity-80">
-                          #{String(sIdx + 1).padStart(2, '0')}
+                        <span
+                          aria-hidden="true"
+                          className={`mt-1 sm:mt-0 shrink-0 w-9 h-9 flex items-center justify-center transition-transform duration-300 ${
+                            isOpen
+                              ? 'rotate-[-135deg] text-[#7D84EF]'
+                              : 'rotate-0 text-[#242426]/65 group-hover:text-[#7D84EF] group-hover:translate-x-0.5 group-hover:translate-y-0.5'
+                          }`}
+                        >
+                          <ArrowDownRight size={20} strokeWidth={1.5} />
                         </span>
-                      </div>
-
-                      {/* Service Title */}
-                      <h4 className="font-serif text-2xl sm:text-[26px] text-[#242426] font-normal tracking-tight mb-3">
-                        {service.name}
-                      </h4>
-
-                      {/* Concise Description */}
-                      <p className="text-sm font-sans font-light text-[#242426]/75 leading-relaxed mb-6">
-                        {service.description}
-                      </p>
-
-                      {/* Key Deliverables */}
-                      <div className="pt-4 border-t border-[#242426]/8 mb-6">
-                        <span className="text-[11px] uppercase tracking-wider font-sans font-semibold text-[#242426]/90 block mb-2.5">
-                          Key Deliverables:
-                        </span>
-                        <ul className="space-y-2">
-                          {service.deliverables.map((item, dIdx) => (
-                            <li
-                              key={dIdx}
-                              className="flex items-start gap-2.5 text-xs sm:text-[13px] text-[#242426]/80 font-sans leading-relaxed"
-                            >
-                              <CheckCircle2
-                                size={15}
-                                className="text-[#7D84EF] shrink-0 mt-0.5"
-                                strokeWidth={2}
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Bottom Metadata & Genuine Project Proof */}
-                    <div className="pt-4 border-t border-[#242426]/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
-                      {/* Real Project Proof Badge */}
-                      <div className="flex items-center gap-2">
-                        <span className="text-[11px] text-[#242426]/50 uppercase tracking-wider">
-                          Proven in:
-                        </span>
-                        {service.previewUrl ? (
-                          <a
-                            href={service.previewUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-[#242426] hover:text-[#7D84EF] transition-colors underline decoration-[#242426]/30 underline-offset-2"
-                          >
-                            <span>{service.proofBadge}</span>
-                            <ExternalLink size={12} className="shrink-0 text-[#7D84EF]" />
-                          </a>
-                        ) : (
-                          <span className="font-medium text-[#242426] bg-[#242426]/5 px-2 py-0.5 rounded-md">
-                            {service.proofBadge}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Direct Inquire CTA */}
-                      <button
-                        onClick={handleContactClick}
-                        className="inline-flex items-center gap-1 text-[#7D84EF] hover:text-[#545BE8] font-medium transition-colors cursor-pointer group/link self-start sm:self-auto"
-                      >
-                        <span>Discuss Scope</span>
-                        <ArrowUpRight
-                          size={14}
-                          className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                        />
                       </button>
+
+                      {/* Smooth Accordion Body */}
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            id={panelId}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pl-0 sm:pl-11 pb-8 pt-2 space-y-6">
+                              {/* Detailed Description */}
+                              <p className="text-sm sm:text-base font-sans font-light text-[#242426]/85 leading-relaxed max-w-2xl">
+                                {service.detailedDescription}
+                              </p>
+
+                              {/* Deliverables & Verified Technologies */}
+                              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-2">
+                                <div className="md:col-span-7">
+                                  <span className="block text-[11px] uppercase tracking-[0.18em] font-sans font-semibold text-[#242426]/60 mb-3">
+                                    Key Deliverables
+                                  </span>
+                                  <ul className="space-y-2">
+                                    {service.deliverables.map((item) => (
+                                      <li
+                                        key={item}
+                                        className="text-xs sm:text-sm font-sans text-[#242426]/80 leading-relaxed flex items-baseline gap-2.5"
+                                      >
+                                        <span className="text-[#7D84EF] text-xs">—</span>
+                                        <span>{item}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+
+                                <div className="md:col-span-5">
+                                  <span className="block text-[11px] uppercase tracking-[0.18em] font-sans font-semibold text-[#242426]/60 mb-3">
+                                    Technologies Involved
+                                  </span>
+                                  <p className="text-xs sm:text-sm font-sans text-[#242426]/80 leading-relaxed">
+                                    {service.technologies.join(' · ')}
+                                  </p>
+                                </div>
+                              </div>
+
+                              {/* Footer Row: Verified Project Links + Discuss CTA */}
+                              <div className="pt-5 border-t border-[#242426]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-sans">
+                                  {service.examples && service.examples.length > 0 ? (
+                                    <>
+                                      <span className="text-[11px] uppercase tracking-[0.16em] text-[#242426]/50">
+                                        Reference:
+                                      </span>
+                                      {service.examples.map((ex) => (
+                                        <a
+                                          key={ex.url + ex.name}
+                                          href={ex.url}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1.5 text-[#242426] hover:text-[#7D84EF] underline decoration-[#242426]/25 underline-offset-4 transition-colors"
+                                        >
+                                          <span>
+                                            {ex.name} ({ex.label})
+                                          </span>
+                                          <ArrowUpRight size={13} />
+                                        </a>
+                                      ))}
+                                    </>
+                                  ) : (
+                                    <span className="text-xs text-[#242426]/55">
+                                      Scoped custom to your project requirements
+                                    </span>
+                                  )}
+                                </div>
+
+                                {onContact ? (
+                                  <button
+                                    type="button"
+                                    onClick={handleContactClick}
+                                    className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-sans font-semibold text-[#7D84EF] hover:text-[#242426] transition-colors self-start sm:self-auto"
+                                  >
+                                    <span>Discuss Your Project</span>
+                                    <ArrowUpRight size={14} />
+                                  </button>
+                                ) : (
+                                  <Link
+                                    href="/contact"
+                                    className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-sans font-semibold text-[#7D84EF] hover:text-[#242426] transition-colors self-start sm:self-auto"
+                                  >
+                                    <span>Discuss Your Project</span>
+                                    <ArrowUpRight size={14} />
+                                  </Link>
+                                )}
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
 
-      {/* Required Bottom CTA Block */}
-      <div className="mt-20 sm:mt-28 bg-[#242426] text-[#ECEBE7] rounded-3xl p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-[0_20px_60px_rgba(36,36,38,0.18)]">
-        {/* Subtle background grain & glowing periwinkle radial blur */}
-        <div
-          className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#7D84EF]/20 blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#E2455F]/15 blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
-          {/* Handwritten lead-in note */}
-          <span className="font-handwritten text-[#858BFF] text-2xl sm:text-3xl font-medium mb-3 block transform -rotate-1">
-            ~ open for new collaborations
+      {/* Editorial Bottom CTA (Restrained typography-driven layout without boxes or gradients) */}
+      <div className="mt-20 sm:mt-28 pt-12 sm:pt-16 border-t border-[#242426]/20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="max-w-2xl">
+          <span className="font-handwritten text-[#7D84EF] text-2xl block mb-2">
+            open for new projects
           </span>
-
-          {/* Exact required heading */}
-          <h3 className="font-serif text-[clamp(32px,5vw,62px)] leading-[1.05] text-[#ECEBE7] font-normal tracking-tight mb-4">
+          <h3 className="font-serif text-[clamp(32px,4.5vw,56px)] leading-[1.02] text-[#242426] font-normal tracking-tight">
             Let&apos;s Build Something Great Together!
           </h3>
-
-          {/* Exact required subtext */}
-          <p className="text-sm sm:text-lg font-sans font-light text-[#ECEBE7]/80 max-w-xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-            Have a project in mind? Let&apos;s discuss your requirements and build the right digital solution.
+          <p className="mt-3 text-sm sm:text-base font-sans font-light text-[#242426]/75 leading-relaxed">
+            Have a project in mind? Let&apos;s discuss your requirements and build the right digital
+            solution.
           </p>
+        </div>
 
-          {/* Exact required CTA button */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-6 shrink-0">
+          {onContact ? (
             <button
+              type="button"
               onClick={handleContactClick}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#7D84EF] hover:bg-[#686FEF] text-white font-sans font-medium text-base shadow-[0_8px_24px_rgba(125,132,239,0.35)] hover:shadow-[0_12px_32px_rgba(125,132,239,0.5)] transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#242426] hover:bg-[#7D84EF] text-[#ecebe7] text-xs uppercase tracking-[0.16em] font-sans font-medium transition-colors cursor-pointer"
             >
               <span>Get in Touch</span>
-              <Send size={18} />
+              <ArrowUpRight size={15} />
             </button>
-
-            <a
-              href="mailto:prathmeshbhilare52@gmail.com"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white/10 hover:bg-white/15 text-[#ECEBE7] font-sans font-medium text-base border border-white/15 transition-all duration-200 cursor-pointer"
+          ) : (
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#242426] hover:bg-[#7D84EF] text-[#ecebe7] text-xs uppercase tracking-[0.16em] font-sans font-medium transition-colors"
             >
-              <span>prathmeshbhilare52@gmail.com</span>
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
+              <span>Get in Touch</span>
+              <ArrowUpRight size={15} />
+            </Link>
+          )}
 
-          {/* Reassurance notes */}
-          <div className="mt-8 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs font-sans text-[#ECEBE7]/60">
-            <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#2E8555]" />
-              Direct developer communication
-            </span>
-            <span className="hidden sm:inline opacity-40">•</span>
-            <span>Zero agency overhead</span>
-            <span className="hidden sm:inline opacity-40">•</span>
-            <span>Serving founders &amp; teams globally</span>
-          </div>
+          <a
+            href="mailto:prathmeshbhilare52@gmail.com"
+            className="text-sm font-sans text-[#242426] hover:text-[#7D84EF] underline decoration-[#242426]/30 underline-offset-4 transition-colors"
+          >
+            prathmeshbhilare52@gmail.com
+          </a>
         </div>
       </div>
     </div>

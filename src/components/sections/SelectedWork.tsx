@@ -39,51 +39,51 @@ const projectsData: ProjectItem[] = [
   },
   {
     id: 2,
-    title: 'Jagdamb Logistics',
-    tagline: 'International agro-export trade & certification portal.',
-    annotation: 'client project',
-    numberedLabel: '2. Jagdamb Logistics',
-    buttonText: 'Get started',
-    buttonBg: '#2E8555', // Forest green like Verde in reference
+    title: 'Pooja Furniture',
+    tagline: 'Modern furniture showroom & collection website concept.',
+    annotation: 'website concept',
+    numberedLabel: '2. Pooja Furniture',
+    buttonText: 'View Live Prototype',
+    buttonBg: '#2E5E4E',
     buttonTextColor: '#FFFFFF',
-    link: 'https://jagdambgloballogistics.vercel.app/',
-    image: '/projects/Jagdamb Global Logistics.png',
+    link: 'https://pooja-furniture.prathmeshbuids.workers.dev/',
+    image: '/projects/pooja-furniture-mobile.png',
   },
   {
     id: 3,
-    title: 'FX Legacy',
-    tagline: 'Institutional currency curriculum & session visualizers.',
-    annotation: 'full-stack',
-    numberedLabel: '3. FX Legacy',
-    buttonText: 'Get started',
-    buttonBg: '#C06C2E', // Warm ochre brown like Bookworm in reference
+    title: 'Alishan Furniture',
+    tagline: 'Furniture brand digital storefront & category showcase.',
+    annotation: 'website concept',
+    numberedLabel: '3. Alishan Furniture',
+    buttonText: 'View Live Prototype',
+    buttonBg: '#9F2C48',
     buttonTextColor: '#FFFFFF',
-    link: 'https://fx-legacyy.vercel.app/',
-    image: '/projects/FX Legacy Trading Platform.png',
+    link: 'https://alishan-furniture.prathmeshbuids.workers.dev/',
+    image: '/projects/alishan-furniture-mobile.png',
   },
   {
     id: 4,
-    title: 'FactVerify AI',
-    tagline: 'Automated claim decomposition & NLI verification system.',
-    annotation: 'AI powered',
-    numberedLabel: '4. FactVerify AI',
-    buttonText: 'View source',
-    buttonBg: '#6B7F48', // Olive green like Second Hem in reference
+    title: 'Club O7 Cafe',
+    tagline: 'Modern cafe digital presence, menu & ambience showcase.',
+    annotation: 'live prototype',
+    numberedLabel: '4. Club O7 Cafe',
+    buttonText: 'View Live Prototype',
+    buttonBg: '#B44C2E',
     buttonTextColor: '#FFFFFF',
-    link: 'https://github.com/PrathmeshBhilare',
-    isAiSystem: true,
+    link: 'https://club-o7-cafe.prathmeshbuids.workers.dev/',
+    image: '/projects/club-o7-cafe-mobile.png',
   },
   {
     id: 5,
-    title: "Panu's Momos",
-    tagline: 'Interactive culinary catalog & local brand storefront.',
-    annotation: 'passion project',
-    numberedLabel: "5. Panu's Momos",
-    buttonText: 'Get started',
-    buttonBg: '#7D84EF', // Periwinkle purple like Muse in reference
+    title: 'Cafe Brewtopia',
+    tagline: 'Stylish cafe landing page, menu & gallery prototype.',
+    annotation: 'live prototype',
+    numberedLabel: '5. Cafe Brewtopia',
+    buttonText: 'View Live Prototype',
+    buttonBg: '#7D84EF',
     buttonTextColor: '#FFFFFF',
-    link: 'https://momo-web.prathmeshbhilare52.workers.dev/',
-    image: "/projects/Panu's Momos Prototype.png",
+    link: 'https://cafe-brewtopia-sta.prathmeshbuids.workers.dev/',
+    image: '/projects/cafe-brewtopia-mobile.png',
   },
 ];
 
@@ -127,7 +127,7 @@ export default function SelectedWork() {
       // with subtle initial offsets and rotations matching the reference
       cards.forEach((card, i) => {
         if (i === 4) {
-          // Card 5 (Panu's Momos / Muse equivalent) starts front and center
+          // Card 5 (Cafe Brewtopia prototype) starts front and center
           gsap.set(card, {
             x: 0,
             y: 0,
