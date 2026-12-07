@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://f1portfolio-kappa.vercel.app/sitemap.xml
